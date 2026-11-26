@@ -235,6 +235,22 @@
             }
         }
 
+        .shop-bar {
+            position: fixed;
+            left: 0; right: 0;
+            bottom: calc(64px + env(safe-area-inset-bottom));
+            z-index: 400;
+            background: #fff;
+            border-top: 1px solid #E8E3DD;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+            padding: 10px 16px;
+            align-items: center;
+            gap: 12px;
+        }
+        @media (min-width: 769px) {
+            .shop-bar { bottom: 0; max-width: 600px; margin: 0 auto; border-radius: 12px 12px 0 0; }
+        }
+
         .section-label-home {
             font-size: 16px;
             font-weight: 700;
@@ -823,7 +839,7 @@
             <div class="more-menu-row" onclick="toggleMoreMenu(); showPage('recipeBook'); toggleFavoritesFilter(true);"><span class="more-ic">⭐</span>즐겨찾기 (레시피북 바로가기)</div>
 
             <div class="more-cat-label">도구</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); showPage('shoppingList');"><span class="more-ic">🛒</span>장보기 리스트</div>
+            <div class="more-menu-row" onclick="toggleMoreMenu(); showPage('shoppingList');"><span class="more-ic">🛒</span>장바구니</div>
 
                         <div class="more-cat-label">기타</div>
             <div class="more-menu-row" onclick="toggleMoreMenu(); openInfo('about');"><span class="more-ic">ℹ️</span>서비스 소개 · 이용 안내</div>
@@ -1079,9 +1095,10 @@
     <!-- 장보기 리스트 페이지 -->
     <div id="shoppingList" class="page">
         <div class="search-section">
-            <div class="search-title">🛒 장보기 리스트</div>
-            <div id="shoppingListContent"></div>
+            <div class="search-title">🛒 장바구니</div>
+            <div id="shoppingListContent" style="padding-bottom: 80px;"></div>
         </div>
+        <div id="shopBar" class="shop-bar" style="display: none;"></div>
     </div>
 
     <!-- 레시피 모달 -->
@@ -1454,7 +1471,7 @@
 
         function saveShoppingListForRecipe(recipeName, items) {
             let list = getShoppingList().filter(item => item.recipe !== recipeName);
-            items.forEach(it => list.push({ recipe: recipeName, name: it.name, amount: it.amount, checked: false }));
+            items.forEach(it => list.push(Object.assign({ recipe: recipeName }, it)));
             try {
                 localStorage.setItem('shoppingList', JSON.stringify(list));
             } catch (e) {
@@ -1463,21 +1480,63 @@
             updateCartBadge();
         }
 
-        function confirmAddToCart(recipeName) {
+        function updateCartSelCount() {
+            const el = document.getElementById('cartSelCount');
+            if (el) el.textContent = document.querySelectorAll('#recipeModal input[id^="cart_"][id$="_check"]:checked').length;
+        }
+
+        // all = true 이면 "전체 담기" (대체할 수 없는 알레르기 재료는 제외)
+        function confirmAddToCart(recipeName, all) {
             const recipe = recipes[recipeName];
             const items = [];
             recipe.ingredients.forEach((ing, ingIdx) => {
                 const checkEl = document.getElementById(`cart_${ingIdx}_check`);
-                if (!checkEl || !checkEl.checked) return;
+                if (!checkEl) return;
+                if (all ? !checkEl.dataset.all : !checkEl.checked) return;
                 const selectEl = document.getElementById(`cart_${ingIdx}_select`);
                 const chosenName = selectEl ? selectEl.value : ing.name;
                 const amount = scaleAmount(ing.amount, currentServings, recipe.servings || 1);
-                items.push({ name: chosenName, amount: amount });
+                const item = { name: chosenName, amount: amount };
+                if (selectEl) { item.orig = ing.name; item.alts = [...selectEl.options].map(o => o.value); }
+                items.push(item);
             });
+            if (items.length === 0) { alert(all ? '담을 수 있는 재료가 없어요.' : '담을 재료를 체크하거나 [전체 담기]를 눌러 주세요.'); return; }
             saveShoppingListForRecipe(recipeName, items);
             cartModeOn = false;
             showRecipeModal(recipeName, true);
-            alert('🛒 장바구니에 담았어요! 오른쪽 아래 장바구니 버튼에서 확인할 수 있어요.');
+            closeRecipeModal();
+            showCartAsk(items.length);
+        }
+
+        // 담은 뒤: 레시피 창을 닫고 "장바구니로 이동하시겠습니까?" 창을 띄움. ✕를 누르면 보던 레시피로 돌아감
+        function showCartAsk(n) {
+            let o = document.getElementById('cartAsk');
+            if (!o) {
+                o = document.createElement('div');
+                o.id = 'cartAsk';
+                o.style.cssText = 'position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 20px;';
+                o.addEventListener('click', e => { if (e.target === o) cartAskBack(); });
+                document.body.appendChild(o);
+            }
+            o.innerHTML = `<div style="position: relative; background: #fff; border-radius: 16px; width: 100%; max-width: 340px; padding: 28px 22px 22px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+                <span onclick="cartAskBack()" aria-label="닫고 레시피 계속 보기" style="position: absolute; top: 10px; right: 14px; font-size: 22px; color: #999; cursor: pointer; padding: 4px; line-height: 1;">✕</span>
+                <div style="font-size: 40px; margin-bottom: 8px;">🛒</div>
+                <div style="font-size: 14px; color: #5A8B4A; font-weight: 600; margin-bottom: 6px;">재료 ${n}개를 담았어요</div>
+                <div style="font-size: 17px; font-weight: 700; color: #2B3E2F; margin-bottom: 20px;">장바구니로 이동하시겠습니까?</div>
+                <div onclick="cartAskGo()" style="background: #5A8B4A; color: #fff; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 10px; cursor: pointer;">장바구니로 이동</div>
+            </div>`;
+            o.style.display = 'flex';
+        }
+        function cartAskBack() {
+            const o = document.getElementById('cartAsk');
+            if (o) o.style.display = 'none';
+            document.getElementById('recipeModal').classList.add('active');
+        }
+        function cartAskGo() {
+            const o = document.getElementById('cartAsk');
+            if (o) o.style.display = 'none';
+            showPage('shoppingList');
+            window.scrollTo(0, 0);
         }
 
         function removeRecipeFromShoppingList(recipeName) {
@@ -1504,80 +1563,249 @@
             }
         }
 
-                function toggleShoppingItemChecked(itemName) {
-            let list = getShoppingList();
-            const currentlyAllChecked = list.filter(i => i.name === itemName).every(i => i.checked);
-            list.forEach(item => {
-                if (item.name === itemName) item.checked = !currentlyAllChecked;
-            });
-            try {
-                localStorage.setItem('shoppingList', JSON.stringify(list));
-            } catch (e) {
-                console.warn('localStorage 사용 불가:', e.message);
-            }
+        // ===== 장보기 (쇼핑몰 장바구니 형식, 2026-11-25) =====
+        // 항목: { recipe, name, amount, orig?(대체 전 원래 재료), alts?(고를 수 있는 재료), sel?(선택), found?(하나씩 찾기에서 이미 연 재료) }
+        const SHOP_PANTRY = ['소금', '꽃소금', '굵은소금', '후추', '후춧가루', '설탕', '식용유', '올리브유', '참기름', '물', '깨', '통깨'];
+        const SHOP_STORES = {
+            coupang: { label: '쿠팡', url: q => 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(q) },
+            kurly: { label: '마켓컬리', url: q => 'https://www.kurly.com/search?sword=' + encodeURIComponent(q) }
+        };
+        let shopPantryOpen = {};
+        function shopStore() {
+            let s = 'coupang';
+            try { s = localStorage.getItem('shopStore') || 'coupang'; } catch (e) {}
+            return SHOP_STORES[s] ? s : 'coupang';
+        }
+        function setShopStore(s) {
+            try { localStorage.setItem('shopStore', s); } catch (e) {}
             renderShoppingList();
         }
-
-        // 장바구니 전체 선택/해제 (checked=true면 "다 샀어요" 표시로 전부 체크, false면 전부 해제)
+        function shopCleanName(name) { return String(name).replace(/\(.*?\)/g, '').trim(); }
+        function shopNeedsLabel(name) { return /성분표 확인/.test(name); }
+        function shopIsPantry(name) { return SHOP_PANTRY.includes(shopCleanName(name)); }
+        function shopIsSel(it) { return it.sel !== undefined ? it.sel : !shopIsPantry(it.name); }
+        function shopIcon(name) {
+            const n = shopCleanName(name);
+            const rules = [
+                [/계란|달걀|메추리알/, '🥚'],
+                [/두유|밀크|우유|치즈|버터|마가린|크림|요구르트|요거트|음료|연유/, '🥛'],
+                [/새우|오징어|조개|홍합|바지락|전복|굴|연어|참치|고등어|생선|게|낙지|문어|멸치|어묵|명태|대구/, '🐟'],
+                [/고기|돼지|소고기|쇠고기|닭|베이컨|햄|소시지|소세지|목살|삼겹|등심|안심|앞다리|갈비|차돌/, '🥩'],
+                [/면|파스타|스파게티|밀가루|박력분|강력분|쌀|빵|떡|전분|가루|오트|귀리/, '🌾'],
+                [/간장|고추장|된장|쌈장|춘장|소스|식초|액젓|참치액|맛술|미림|청주|물엿|올리고당|꿀|시럽|케첩|마요|굴소스|장$/, '🫙'],
+                [/양파|파$|대파|쪽파|마늘|생강|고추|버섯|당근|배추|양배추|호박|감자|고구마|토마토|오이|시금치|콩나물|숙주|무$|부추|깻잎|상추|브로콜리|파프리카|피망|가지|샐러리|셀러리|레몬|사과|바나나|과일/, '🥬'],
+                [/두부|콩|낫토|청국장/, '🫘'],
+                [/소금|후추|설탕|기름|유$|깨|초콜릿|코코아/, '🧂']
+            ];
+            for (const [re, ic] of rules) if (re.test(n)) return ic;
+            return '🛒';
+        }
+        function saveShop(list) {
+            try { localStorage.setItem('shoppingList', JSON.stringify(list)); } catch (e) { console.warn('localStorage 사용 불가:', e.message); }
+            updateCartBadge();
+            renderShoppingList();
+        }
+        // ---- 레시피끼리 겹치는 재료는 한 번만 사도록 합쳐서 보여줘요 (저장은 레시피별 그대로) ----
+        function shopKey(it) { return shopCleanName(it.name); }
+        function shopSame(list, it) { const k = shopKey(it); return list.filter(o => shopKey(o) === k); }
+        function shopPrimaryIdx(list) {
+            const seen = {};
+            list.forEach((it, i) => { const k = shopKey(it); if (!(k in seen)) seen[k] = i; });
+            return seen;
+        }
+        function shopToggleItem(i) {
+            const list = getShoppingList();
+            if (!list[i]) return;
+            const next = !shopIsSel(list[i]);
+            shopSame(list, list[i]).forEach(o => { o.sel = next; });
+            saveShop(list);
+        }
+        function shopToggleRecipe(recipe) {
+            const list = getShoppingList();
+            let rows = list.filter(it => it.recipe === recipe);
+            if (rows.some(it => !shopIsPantry(it.name))) rows = rows.filter(it => !shopIsPantry(it.name));
+            const next = !rows.every(shopIsSel);
+            rows.forEach(it => shopSame(list, it).forEach(o => { o.sel = next; }));
+            saveShop(list);
+        }
+        function shopToggleAll() {
+            const list = getShoppingList();
+            const main = list.filter(it => !shopIsPantry(it.name));
+            const target = main.length ? main : list;
+            const next = !target.every(shopIsSel);
+            target.forEach(it => { it.sel = next; });
+            saveShop(list);
+        }
+        // ✕: 합쳐진 재료면 모든 레시피에서 같이 빠져요
+        function shopDeleteItem(i) {
+            const list = getShoppingList();
+            if (!list[i]) return;
+            const k = shopKey(list[i]);
+            saveShop(list.filter(o => shopKey(o) !== k));
+        }
+        function shopDeleteSelected() {
+            const list = getShoppingList();
+            const n = new Set(list.filter(shopIsSel).map(shopKey)).size;
+            if (n === 0) { alert('지울 재료를 먼저 선택해 주세요.'); return; }
+            if (!confirm(`선택한 재료 ${n}개를 장바구니에서 지울까요?`)) return;
+            saveShop(list.filter(it => !shopIsSel(it)));
+        }
+        function shopChangeAlt(i, value) {
+            const list = getShoppingList();
+            if (!list[i]) return;
+            // 같이 합쳐져 있던 재료 중 같은 대체 후보를 가진 것은 함께 바꿔요
+            shopSame(list, list[i]).forEach(o => {
+                if (o === list[i] || (o.alts && o.alts.includes(value))) { o.name = value; o.found = false; }
+            });
+            saveShop(list);
+        }
+        function shopTogglePantry(recipe) {
+            shopPantryOpen[recipe] = !shopPantryOpen[recipe];
+            renderShoppingList();
+        }
+        function shopOpen(i) {
+            const list = getShoppingList();
+            if (!list[i]) return;
+            window.open(SHOP_STORES[shopStore()].url(shopCleanName(list[i].name)), '_blank');
+            shopSame(list, list[i]).forEach(o => { o.found = true; });
+            saveShop(list);
+        }
+        // 하단 버튼: 선택한 재료를 하나씩 차례로 쇼핑몰에서 열어요 (한 번에 여러 창을 열면 휴대폰 브라우저가 막아서)
+        function shopFindNext() {
+            const list = getShoppingList();
+            const prim = shopPrimaryIdx(list);
+            const sel = Object.values(prim).map(i => [list[i], i]).sort((a, b) => a[1] - b[1]).filter(([it]) => shopIsSel(it));
+            if (sel.length === 0) { alert('찾을 재료를 먼저 선택해 주세요.'); return; }
+            const next = sel.find(([it]) => !it.found);
+            if (!next) {
+                list.forEach(it => { if (shopIsSel(it)) it.found = false; });
+                saveShop(list);
+                return;
+            }
+            shopOpen(next[1]);
+        }
+        // 예전 버전 함수 (다른 곳에서 부를 수 있어 남겨 둠)
+        function toggleShoppingItemChecked(itemName) {
+            const list = getShoppingList();
+            const rows = list.filter(i => i.name === itemName);
+            const next = !rows.every(shopIsSel);
+            rows.forEach(it => { it.sel = next; });
+            saveShop(list);
+        }
         function setAllShoppingChecked(checked) {
             const list = getShoppingList();
-            list.forEach(item => { item.checked = checked; });
-            try {
-                localStorage.setItem('shoppingList', JSON.stringify(list));
-            } catch (e) {
-                console.warn('localStorage 사용 불가:', e.message);
-            }
-            renderShoppingList();
+            list.forEach(it => { it.sel = checked; });
+            saveShop(list);
         }
 
         function renderShoppingList() {
             const container = document.getElementById('shoppingListContent');
             if (!container) return;
             const list = getShoppingList();
+            const bar = document.getElementById('shopBar');
 
             if (list.length === 0) {
-                container.innerHTML = '<div style="text-align: center; padding: 60px 20px; color: #999;">담은 레시피가 없어요.<br>레시피 상세에서 🛒 장바구니에 담기를 눌러보세요.</div>';
+                container.innerHTML = '<div style="text-align: center; padding: 60px 20px; color: #999;">담은 재료가 없어요.<br>레시피 상세에서 🛒 장바구니에 담기를 눌러보세요.</div>';
+                if (bar) bar.style.display = 'none';
                 return;
             }
+            const store = shopStore();
+            const storeLabel = SHOP_STORES[store].label;
+            const prim = shopPrimaryIdx(list);
+            const primRows = Object.values(prim).map(i => list[i]);
+            const selCount = primRows.filter(shopIsSel).length;
+            const mainAll = list.filter(it => !shopIsPantry(it.name));
+            const allSel = mainAll.length > 0 && mainAll.every(shopIsSel);
+            const toast = document.getElementById('shopToast');
+            if (toast) toast.style.display = 'none';
+            const cbStyle = 'width: 20px; height: 20px; flex-shrink: 0; accent-color: #5A8B4A; cursor: pointer;';
+            const smallBtn = 'font-size: 12px; padding: 5px 9px; border-radius: 8px; border: 1px solid #D5D0C8; background: #fff; color: #444; cursor: pointer; white-space: nowrap;';
 
-            const recipeNames = [...new Set(list.map(i => i.recipe))];
-            let html = '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;">';
-            recipeNames.forEach(r => {
-                html += `<span style="display: inline-flex; align-items: center; gap: 6px; background: #EAF3DE; color: #3B6D11; font-size: 12px; font-weight: 600; padding: 5px 8px 5px 10px; border-radius: 20px;">${r} <span style="cursor: pointer; font-weight: 700; color: #8FA97D;" onclick="removeRecipeFromShoppingList('${r}')">✕</span></span>`;
-            });
-                       html += '</div>';
-
-            const allNowChecked = list.every(i => i.checked);
-            const allNowUnchecked = list.every(i => !i.checked);
-            html += `<div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                <button onclick="setAllShoppingChecked(true)" ${allNowChecked ? 'disabled' : ''} style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #5A8B4A; background: ${allNowChecked ? '#F5F3EE' : '#fff'}; color: ${allNowChecked ? '#999' : '#3B6D11'}; font-size: 12px; font-weight: 600; cursor: ${allNowChecked ? 'default' : 'pointer'};">✅ 전체 선택</button>
-                <button onclick="setAllShoppingChecked(false)" ${allNowUnchecked ? 'disabled' : ''} style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #E8E3DD; background: #fff; color: ${allNowUnchecked ? '#ccc' : '#666'}; font-size: 12px; font-weight: 600; cursor: ${allNowUnchecked ? 'default' : 'pointer'};">⬜ 전체 해제</button>
+            let html = `<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+                <span style="font-size: 13px; color: #666;">어디서 살까요?</span>
+                <div style="display: flex; border: 1px solid #5A8B4A; border-radius: 10px; overflow: hidden;">
+                    ${Object.entries(SHOP_STORES).map(([k, s]) => `<div onclick="setShopStore('${k}')" style="padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; ${k === store ? 'background: #5A8B4A; color: #fff;' : 'background: #fff; color: #3B6D11;'}">${s.label}</div>`).join('')}
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 2px; border-top: 1px solid #EEE; border-bottom: 1px solid #EEE; margin-bottom: 12px;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer;">
+                    <input type="checkbox" ${allSel ? 'checked' : ''} onchange="shopToggleAll()" style="${cbStyle}"> 전체 선택 <span style="color: #999;">${selCount}/${primRows.length}</span>
+                </label>
+                <span onclick="shopDeleteSelected()" style="font-size: 13px; color: #888; cursor: pointer;">선택 삭제</span>
             </div>`;
 
-            const grouped = {};
-            list.forEach(item => {
-                if (!grouped[item.name]) grouped[item.name] = [];
-                grouped[item.name].push(item);
-            });
-
-            Object.entries(grouped).forEach(([name, items]) => {
-                const amounts = items.map(i => i.amount).join(' + ');
-                const subLabel = items.map(i => `${i.recipe} ${i.amount}`).join(' · ');
-                const allChecked = items.every(i => i.checked);
-                const searchUrl = 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(name);
-                html += `<div style="background: #ffffff; border: 1px solid #E8E3DD; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; ${allChecked ? 'opacity: 0.5;' : ''}">
-                    <div style="display: flex; align-items: center; justify-content: space-between;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <input type="checkbox" ${allChecked ? 'checked' : ''} onchange="toggleShoppingItemChecked('${name}')" style="width: 18px; height: 18px; flex-shrink: 0;">
-                            <div><span style="font-size: 14px; color: #2B3E2F; font-weight: 500;">${name}</span> <span style="font-size: 12px; color: #999;">${amounts}</span></div>
+            const recipeNames = [...new Set(list.map(i => i.recipe))];
+            recipeNames.forEach(r => {
+                const rows = list.map((it, i) => ({ it, i })).filter(x => x.it.recipe === r);
+                const mainRows = rows.filter(x => !shopIsPantry(x.it.name));
+                const groupSel = (mainRows.length ? mainRows : rows).every(x => shopIsSel(x.it));
+                const main = rows.filter(x => !shopIsPantry(x.it.name));
+                const pantry = rows.filter(x => shopIsPantry(x.it.name));
+                const safeR = r.replace(/'/g, "\\'");
+                html += `<div style="border: 1px solid #E8E3DD; border-radius: 12px; margin-bottom: 14px; overflow: hidden; background: #fff;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #F7F9F3;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #2B3E2F; cursor: pointer;">
+                            <input type="checkbox" ${groupSel ? 'checked' : ''} onchange="shopToggleRecipe('${safeR}')" style="${cbStyle}"> ${r}
+                        </label>
+                        <span onclick="${recipes[r] ? `showRecipeModal('${safeR}')` : ''}" style="font-size: 12px; color: #5A8B4A; cursor: pointer; white-space: nowrap;">레시피 보기 ›</span>
+                    </div>`;
+                const itemHtml = ({ it, i }) => {
+                    const sel = shopIsSel(it);
+                    const clean = shopCleanName(it.name);
+                    // 다른 레시피에 같은 재료가 있으면: 처음 나온 곳에 합쳐서 한 번만, 나머지 레시피에는 안내 한 줄만
+                    if (prim[clean] !== i) {
+                        const pr = list[prim[clean]].recipe;
+                        return `<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px 10px 44px; border-top: 1px solid #F0EDE8; font-size: 12.5px; color: #9A968C; background: #FCFCFA;">
+                            <span>🔗</span><span><b style="color: #6B675E;">${clean}</b> — <b style="color: #5A8B4A;">${pr}</b>에 합쳐서 한 번만 담았어요</span></div>`;
+                    }
+                    const dups = list.filter(o => shopCleanName(o.name) === clean);
+                    const merged = dups.length > 1;
+                    // 양은 보여주지 않아요 (한 번에 사니까). 합친 재료는 어느 레시피에 쓰이는지만
+                    const others = merged ? [[...new Set(dups.map(o => o.recipe))].join(' · ') + '에 같이 써요'] : [];
+                    const badges = [];
+                    if (merged) badges.push(`<span style="font-size: 11px; font-weight: 600; background: #EAF1F8; color: #2B4A6B; padding: 2px 7px; border-radius: 6px;">🔗 ${dups.length}개 레시피</span>`);
+                    if (it.orig && it.orig !== it.name) badges.push(`<span style="font-size: 11px; font-weight: 600; background: #EAF3DE; color: #3B6D11; padding: 2px 7px; border-radius: 6px;">${it.orig} 대신</span>`);
+                    if (shopNeedsLabel(it.name)) badges.push(`<span style="font-size: 11px; font-weight: 600; background: #FFF4D6; color: #8A5A00; padding: 2px 7px; border-radius: 6px;">성분표 확인</span>`);
+                    if (it.found) badges.push(`<span style="font-size: 11px; background: #EEF2F7; color: #4A5B70; padding: 2px 7px; border-radius: 6px;">✓ 찾아봄</span>`);
+                    const altSelect = (it.alts && it.alts.length > 1) ? `<select onchange="shopChangeAlt(${i}, this.value)" style="font-size: 12px; padding: 4px 6px; border-radius: 8px; border: 1px solid #D5D0C8; width: 100%; max-width: 100%;">${it.alts.map(a => `<option value="${a.replace(/"/g, '&quot;')}" ${a === it.name ? 'selected' : ''}>${a === it.orig ? a + ' (원래 재료)' : shopCleanName(a)}</option>`).join('')}</select>` : '';
+                    return `<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #F0EDE8; ${sel ? '' : 'background: #FAFAF8;'}">
+                        <input type="checkbox" ${sel ? 'checked' : ''} onchange="shopToggleItem(${i})" style="${cbStyle}">
+                        <div style="width: 44px; height: 44px; border-radius: 10px; background: #F5F3EE; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">${shopIcon(it.name)}</div>
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="font-size: 14px; font-weight: 600; color: ${sel ? '#2B3E2F' : '#999'};">${clean}</div>
+                            ${badges.length ? `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px;">${badges.join('')}</div>` : ''}
+                            ${others.length ? `<div style="font-size: 11px; color: #A8A49A; margin-top: 3px;">${others.join(' · ')}</div>` : ''}
+                            ${altSelect ? `<div style="margin-top: 8px;">${altSelect}</div>` : ''}
                         </div>
-                        <div onclick="window.open('${searchUrl}', '_blank')" style="width: 30px; height: 30px; border-radius: 8px; background: #F5F3EE; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #8A897E; cursor: pointer; flex-shrink: 0;">🔍</div>
-                    </div>
-                    <div style="font-size: 11px; color: #B7B3A8; margin-top: 6px; margin-left: 28px;">${subLabel}</div>
-                </div>`;
+                        <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; align-self: center;">
+                            <span onclick="shopOpen(${i})" style="${smallBtn}">${storeLabel} ↗</span>
+                            <span onclick="shopDeleteItem(${i})" aria-label="삭제" style="font-size: 18px; color: #B7B3A8; cursor: pointer; padding: 4px 2px; line-height: 1;">✕</span>
+                        </div>
+                    </div>`;
+                };
+                main.forEach(x => { html += itemHtml(x); });
+                if (pantry.length) {
+                    const open = !!shopPantryOpen[r];
+                    html += `<div onclick="shopTogglePantry('${safeR}')" style="display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-top: 1px solid #F0EDE8; font-size: 13px; color: #777; background: #FAFAF8; cursor: pointer;">
+                        <span>🏠 집에 있을 법한 재료 ${pantry.length}개 · ${pantry.map(x => shopCleanName(x.it.name)).join(', ')}</span>
+                        <span style="white-space: nowrap;">${open ? '접기 ▲' : '펼치기 ▼'}</span>
+                    </div>`;
+                    if (open) pantry.forEach(x => { html += itemHtml(x); });
+                }
+                html += '</div>';
             });
-
             container.innerHTML = html;
+
+            if (bar) {
+                const selRows = primRows.filter(shopIsSel);
+                const done = selRows.filter(it => it.found).length;
+                const allDone = selRows.length > 0 && done === selRows.length;
+                bar.style.display = 'flex';
+                bar.innerHTML = `<div style="font-size: 13px; color: #666; white-space: nowrap;">선택 <b style="color: #2B3E2F;">${selRows.length}</b>개</div>
+                    <div onclick="shopFindNext()" style="flex: 1; text-align: center; background: ${selRows.length ? '#5A8B4A' : '#BFCBB5'}; color: #fff; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">
+                        ${selRows.length === 0 ? '재료를 선택해 주세요' : allDone ? `✓ 다 찾았어요 · 처음부터 다시` : `${storeLabel}에서 하나씩 찾기 (${done + 1}/${selRows.length})`}
+                    </div>`;
+            }
         }
 
         let favoritesFilterOn = false;
@@ -1967,6 +2195,8 @@
             
             let sodiumShown = false;
             let kidDrinkShown = false;
+            const cartUnsafeNames = [];
+            const cartTopAt = html.length;
             recipe.ingredients.forEach((ing, ingIdx) => {
                 const ingNameLower = ing.name.toLowerCase();
                                const { hasAllergy, alternativeFoods, allergyTip: allergyTipAll, allergyReason: allergyReasonAll, noSubMessage, excludedFoods, noAlternative, hardOnly } = resolveSubstitutes(ing, avoidSources);
@@ -2000,17 +2230,21 @@
 
                 const cartRowId = `cart_${ingIdx}`;
                 let cartControlHtml = '';
+                // 처음엔 체크 없음. "전체 담기"는 대체할 수 없는 알레르기 재료만 빼고 담음 (data-all)
+                const cartUnsafe = kind === 'allergy' && (hardOnly || alternativeFoods.length === 0);
+                if (cartUnsafe) cartUnsafeNames.push(ing.name);
+                const cartChecked = `${cartUnsafe ? '' : 'data-all="1"'} onchange="updateCartSelCount()"`;
                 if (cartModeOn) {
                     if (hasAllergy && alternativeFoods.length > 0 && !hardOnly) {
                         cartControlHtml = `
-                            <input type="checkbox" id="${cartRowId}_check" style="width: 18px; height: 18px;">
+                            <input type="checkbox" id="${cartRowId}_check" ${cartChecked} style="width: 18px; height: 18px;">
                             <select id="${cartRowId}_select" style="font-size: 12px; padding: 2px 4px; border-radius: 6px; border: 1px solid #ccc;">
                                 ${alternativeFoods.map((food, i) => `<option value="${food}" ${i === 0 ? 'selected' : ''}>${food}</option>`).join('')}
                                 <option value="${ing.name}">${ing.name} (원래 재료)</option>
                             </select>
                         `;
                     } else {
-                        cartControlHtml = `<input type="checkbox" id="${cartRowId}_check" style="width: 18px; height: 18px;">`;
+                        cartControlHtml = `<input type="checkbox" id="${cartRowId}_check" ${cartChecked} style="width: 18px; height: 18px;">`;
                     }
                 }
 
@@ -2073,8 +2307,23 @@
                 </div>`;
             });
 
+            if (cartModeOn) {
+                const safeName = recipeName.replace(/'/g, "\\'");
+                const unsafeNote = cartUnsafeNames.length ? `<div style="font-size: 11.5px; color: #a1232f; margin-top: 6px;">⚠️ 대체할 수 없는 알레르기 재료(${cartUnsafeNames.join(', ')})는 전체 담기에서 빠져요.</div>` : '';
+                const top = `<div style="background: #F7F9F3; border: 1px solid #C9DDB8; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                        <span style="font-size: 13px; color: #3B6D11; font-weight: 600;">담을 재료를 골라 주세요</span>
+                        <span onclick="confirmAddToCart('${safeName}', true)" style="font-size: 13px; font-weight: 700; color: #fff; background: #5A8B4A; padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;">전체 담기</span>
+                    </div>${unsafeNote}</div>`;
+                html = html.slice(0, cartTopAt) + top + html.slice(cartTopAt);
+                html += `<div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <div onclick="confirmAddToCart('${safeName}', true)" style="flex: 1; background: #fff; color: #3B6D11; border: 1.5px solid #5A8B4A; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">전체 담기</div>
+                    <div onclick="confirmAddToCart('${safeName}')" style="flex: 1.4; background: #5A8B4A; color: white; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">선택한 재료 담기 (<span id="cartSelCount">0</span>)</div>
+                </div>
+                <div onclick="toggleCartMode()" style="text-align: center; font-size: 13px; color: #888; margin-top: 10px; cursor: pointer;">담기 취소</div>`;
+            }
             html += cartModeOn
-                ? `<div style="margin-top: 12px; background: #5A8B4A; color: white; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;" onclick="confirmAddToCart('${recipeName}')">✅ 선택한 재료 장바구니에 담기</div>`
+                ? ''
                 : `<div style="margin-top: 12px; background: #F5F3EE; color: #3B6D11; border: 1px solid #8FB878; text-align: center; font-weight: 600; font-size: 13px; padding: 10px; border-radius: 10px; cursor: pointer;" onclick="toggleCartMode()">🛒 장바구니에 담기</div>`;
 
             if (sodiumShown) {
@@ -2436,8 +2685,8 @@
                 h += `<div style="font-size: 11px; color: #999; margin-top: 10px;">최근 10개까지 이 기기에만 저장돼요.</div>`;
             } else if (kind === 'privacy') {
                 h += `<div class="modal-title">🔒 개인정보 안내</div>`;
-                h += infoSection('어떤 정보를 쓰나요?', '알레르기·기저질환, 나이 구간, 가족 별명·건강정보(가족 등록을 켠 경우), 즐겨찾기·장보기 목록·최근 본 레시피예요. 생년월일·연락처는 받지 않아요. Google로 로그인하면 로그인 확인을 위해 Google 계정의 이름·이메일이 쓰여요.');
-                h += infoSection('어디에 저장되나요?', '<strong>이 기기(브라우저)</strong>에 저장돼요.<br>• Google로 로그인하면 <strong>내 알레르기·기저질환</strong>은 다른 기기에서도 쓸 수 있게 계정(Firebase)에 함께 저장돼요.<br>• <strong>가족 정보·나이 구간·즐겨찾기·장보기·최근 본 레시피</strong>는 로그인해도 서버로 보내지 않고 이 기기에만 있어요.');
+                h += infoSection('어떤 정보를 쓰나요?', '알레르기·기저질환, 나이 구간, 가족 별명·건강정보(가족 등록을 켠 경우), 즐겨찾기·장바구니 목록·최근 본 레시피예요. 생년월일·연락처는 받지 않아요. Google로 로그인하면 로그인 확인을 위해 Google 계정의 이름·이메일이 쓰여요.');
+                h += infoSection('어디에 저장되나요?', '<strong>이 기기(브라우저)</strong>에 저장돼요.<br>• Google로 로그인하면 <strong>내 알레르기·기저질환</strong>은 다른 기기에서도 쓸 수 있게 계정(Firebase)에 함께 저장돼요.<br>• <strong>가족 정보·나이 구간·즐겨찾기·장바구니·최근 본 레시피</strong>는 로그인해도 서버로 보내지 않고 이 기기에만 있어요.');
                 h += infoSection('왜 쓰나요?', '레시피 재료가 나와 가족에게 맞는지 확인하고, 대체 재료와 주의 문구를 보여주기 위해서만 써요. 광고나 다른 목적으로 쓰지 않아요.');
                 h += infoSection('지우려면?', '• 가족 정보: 더보기 → 가족 등록 → "가족 정보 모두 지우기"<br>• 내 건강정보: 내 정보에서 체크를 모두 풀기<br>• 이 기기의 모든 정보: 브라우저 설정에서 이 사이트 데이터 삭제');
                 h += `<div style="font-size: 11px; color: #999; margin-top: 14px; line-height: 1.5;">이 안내는 서비스 준비 단계의 요약이에요. 정식 개인정보처리방침은 서비스 공개 전에 따로 마련할 예정이에요.</div>`;
