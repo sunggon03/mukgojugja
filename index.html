@@ -570,6 +570,21 @@
             border-left: 3px solid #5A8B4A;
         }
 
+        /* 알레르기·질환을 아직 등록하지 않았을 때: 초록(안전)으로 보이지 않게 회색 */
+        .ingredient-unchecked {
+            background: #F6F6F4;
+            border-left: 3px solid #C4C4BE;
+        }
+
+        .setup-note{background:#FFF4DC;border:1px solid #E8CF94;border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.45;color:#5F3F00;margin-bottom:4px}
+        .setup-note button,.hidden-note button{font:inherit;cursor:pointer}
+        .setup-note button{background:#4A7A3D;color:#fff;font-weight:700;border:0;border-radius:8px;padding:12px 14px;white-space:nowrap}
+        .hidden-note{grid-column:1/-1;background:#F5F3EE;border:1px solid #DDD6CB;border-radius:12px;padding:16px;text-align:center;font-size:14px;line-height:1.6;color:#2B3E2F}
+        .hidden-note button{background:none;border:0;color:#3B6D11;font-weight:700;text-decoration:underline;padding:8px 12px}
+        .reduce-text{color:#1F5FA8;font-size:13px;font-weight:700;margin-top:8px}
+        .reduce-note{background:#EAF1F8;color:#2B4A6B;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;margin-bottom:14px}
+        .verdict-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px;line-height:1.5;color:#2B3E2F;margin-bottom:12px}
+
         .ingredient-warning {
             background: #ffebee;
             border-left: 3px solid #dc3545;
@@ -1005,7 +1020,7 @@
 
                     <div class="safety-filter-toggle">
                         <input type="checkbox" id="safetyFilter" onchange="toggleSafetyFilter()">
-                        <label for="safetyFilter">🛡️ 안전한 것만 보기</label>
+                        <label for="safetyFilter">🛡️ 걸리는 레시피 숨기기</label>
                     </div>
 
                     <div id="sortRow" style="display: none; margin-top: 14px;">
@@ -1018,6 +1033,7 @@
                 </div>
             </div>
 
+            <div id="reduceNote" class="reduce-note" style="display: none;"></div>
             <div id="recipeBookGrid" class="recipe-grid"></div>
         </div>
     </div>
@@ -1126,9 +1142,9 @@
     </div>
 
     <!-- 데이터/로직 파일: 수정 후에는 ?v= 값을 바꿔야 캐시가 갱신돼요 -->
-       <script src="diet-data.js?v=20261111a"></script>
-<script src="recipes-data.js?v=20261111a"></script>
-<script src="substitute-logic.js?v=20261111a"></script>
+       <script src="diet-data.js?v=20261216a"></script>
+<script src="recipes-data.js?v=20261216a"></script>
+<script src="substitute-logic.js?v=20261216a"></script>
     <script>
 
 
@@ -1919,6 +1935,7 @@
             track.innerHTML = shuffled.map(([name, r]) => `
                 <div class="carousel-card" onclick="showRecipeModal('${name}')">
                     <span class="carousel-tag">${r.category}</span>
+                    ${allergyObjects.length > 0 ? recipeBadgeHTML(recipeSafetyInfo(r, allergyObjects, diseases)) : ''}
                     <div class="carousel-title">${name}</div>
                     <div class="carousel-desc">${r.description}</div>
                 </div>
@@ -1982,6 +1999,7 @@
                         <div style="font-size: 13px; color: #666;">
                             ${recipe.description}${kcalText}
                         </div>
+                        ${reduceTextHTML(recipeSafetyInfo(recipe, allergyObjects, diseases), diseases)}
                     </div>
                 </div>`;
             });
@@ -2003,8 +2021,14 @@
         }
 
         // 안전필터 토글
+        let showHiddenRecipes = false; // "숨긴 레시피 보기"를 눌렀는지
+        function toggleHiddenRecipes() {
+            showHiddenRecipes = !showHiddenRecipes;
+            filterRecipeBook();
+        }
         function toggleSafetyFilter() {
             safetyFilterOn = document.getElementById('safetyFilter').checked;
+            showHiddenRecipes = false;
             updateFilterCountBadge();
             filterRecipeBook();
         }
@@ -2052,6 +2076,8 @@
                 entries = entries.slice().sort((x, y) => TIER_ORDER[infoOf[x[0]].tier] - TIER_ORDER[infoOf[y[0]].tier]);
             }
 
+            let hiddenCount = 0;
+            let hiddenHtml = '';
             entries.forEach(([name, recipe]) => {
                 if (selectedCategory !== 'all' && recipe.category !== selectedCategory) {
                     return;
@@ -2076,13 +2102,15 @@
                 // 안전 필터는 알레르기만 기준이에요 (기저질환 재료는 막지 않고 "줄이면 좋은 재료"로만 안내해요)
                 const hasAllergy = infoOf[name].sub + infoOf[name].block > 0;
 
-                const style = safetyFilterOn && hasAllergy ? 'opacity: 0.4; filter: grayscale(50%);' : '';
+                const hideThis = safetyFilterOn && hasAllergy;
+                if (hideThis) hiddenCount++;
+                if (hideThis && !showHiddenRecipes) return;
                 const badge = allergyObjects.length > 0 ? recipeBadgeHTML(recipeSafetyInfo(recipe, allergyObjects, diseases)) : '';
                 const kcalText = recipe.calories ? ` · <span style="color: #5A8B4A; font-weight: 700;">약 ${recipe.calories}kcal</span>` : '';
                 const starIcon = isFavorite(name) ? '⭐' : '☆';
                 const metaText = recipe.category + (recipe.difficulty ? ' · ' + recipe.difficulty : '') + (recipe.cookTime ? ' · ⏱ ' + recipe.cookTime : '');
 
-                html += `<div class="recipe-card" style="${style}" onclick="showRecipeModal('${name}')">
+                const cardHtml = `<div class="recipe-card" onclick="showRecipeModal('${name}')">
                     <div class="recipe-card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                         <div class="recipe-card-title"><span class="fav-star" onclick="toggleFavorite('${name}', event)">${starIcon}</span> ${name}</div>
                         ${badge}
@@ -2092,11 +2120,31 @@
                         <div style="font-size: 13px; color: #666;">
                             ${recipe.description}${kcalText}
                         </div>
+                        ${reduceTextHTML(infoOf[name], diseases)}
                     </div>
                 </div>`;
+                if (hideThis) hiddenHtml += cardHtml; else html += cardHtml;
             });
 
-            recipeBookGrid.innerHTML = html || '<div style="text-align: center; padding: 40px; color: #999;">해당하는 레시피가 없습니다</div>';
+            let noteHtml = '';
+            if (safetyFilterOn && allergyObjects.length === 0) {
+                noteHtml = `<div class="hidden-note">알레르기를 등록해야 숨길 수 있어요.<br><button type="button" onclick="goRegisterHealth()">알레르기 등록하기</button></div>`;
+            } else if (hiddenCount > 0) {
+                noteHtml = `<div class="hidden-note">${shortAllergyNames(allergyObjects)}에 걸리는 레시피 <strong>${hiddenCount}개를 ${showHiddenRecipes ? '아래에 펼쳤어요' : '숨겼어요'}</strong><br><button type="button" onclick="toggleHiddenRecipes()">${showHiddenRecipes ? '다시 숨기기' : '숨긴 레시피 보기'}</button></div>`;
+            }
+
+            // 기저질환 안내: 표시가 없다고 안전하다는 뜻이 아니라는 점을 알려요
+            const reduceNote = document.getElementById('reduceNote');
+            if (reduceNote) {
+                const showReduce = Object.values(infoOf).some(i => i.dis > 0);
+                reduceNote.style.display = showReduce ? 'block' : 'none';
+                reduceNote.textContent = showReduce ? '"줄일 재료" 표시가 없어도 괜찮다는 뜻은 아니에요.' + (diseases.some(d => diseaseMapping[d].name === '고혈압') ? ' 김치·된장·고추장처럼 짠 재료는 아직 개수에 들어가지 않아요.' : ' 레시피를 열어 재료를 확인해 주세요.') : '';
+            }
+
+            const emptyHtml = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">해당하는 레시피가 없습니다</div>';
+            recipeBookGrid.innerHTML = safetyFilterOn && allergyObjects.length === 0
+                ? noteHtml + (html || emptyHtml)
+                : (html || emptyHtml) + noteHtml + hiddenHtml;
         }
 
         // 레시피 모달
@@ -2106,6 +2154,54 @@
 
         // 재료량 문자열에서 앞쪽 숫자(정수/소수/분수)를 찾아 인분수만큼 스케일링
         // base: 레시피 데이터가 몇 인분 기준인지 (recipe.servings, 없으면 1)
+        // 내 정보 화면으로 이동 (레시피 창의 "등록하기" 버튼)
+        function goRegisterHealth() {
+            closeRecipeModal();
+            showPage('profile');
+            window.scrollTo(0, 0);
+        }
+
+        // "대두 알레르기" → "대두", "글루텐 불내증" → "글루텐" (여러 개면 가운뎃점으로 이어요)
+        function shortAllergyNames(allergyObjects) {
+            return allergyObjects.map(a => a.name.replace(/ (알레르기|불내증|과민)$/, '')).join('·');
+        }
+
+        // 목록 카드용: "고혈압 · 줄일 재료 2개" (기저질환을 등록했을 때만)
+        function reduceTextHTML(info, diseases) {
+            if (!diseases.length || !info || !info.dis) return '';
+            // 글루텐처럼 알레르기에서 이미 막는 항목은 이름에서 빼요
+            const names = [...new Set(diseases.filter(d => !resolveAllergyKey(d)).map(d => diseaseMapping[d].name))].join('·');
+            if (!names) return '';
+            return `<div class="reduce-text">${names} · 줄일 재료 ${info.dis}개</div>`;
+        }
+
+        // 레시피 창 제목 아래 한 줄: 목록과 같은 배지 + 어떤 재료 때문인지
+        function recipeVerdictHTML(recipe, allergyObjects, diseases) {
+            const info = recipeSafetyInfo(recipe, allergyObjects, diseases);
+            let html = '';
+            if (allergyObjects.length > 0) {
+                const src = buildAvoidSources(allergyObjects, []);
+                const names = { block: [], sub: [], maybe: [] };
+                recipe.ingredients.forEach(ing => {
+                    const a = resolveSubstitutes(ing, src);
+                    let k = null;
+                    if (a.hasAllergy) {
+                        const noWay = a.noAlternative || a.noSubMessage || a.hardOnly || a.alternativeFoods.length === 0;
+                        k = noWay && ing.required ? 'block' : 'sub';
+                    } else if (findMaybeContain(ing.name, allergyObjects).length > 0) {
+                        k = 'maybe';
+                    }
+                    if (k && !names[k].includes(ing.name)) names[k].push(ing.name);
+                });
+                const list = names[info.tier] || [];
+                const shown = list.slice(0, 3).join(', ') + (list.length > 3 ? ' 외 ' + (list.length - 3) + '개' : '');
+                const why = { block: shown + ' 때문이에요', sub: '바꾸거나 뺄 재료: ' + shown, maybe: '확인할 재료: ' + shown }[info.tier] || '';
+                html += `<div class="verdict-row">${recipeBadgeHTML(info)}${why ? `<span>${why}</span>` : ''}</div>`;
+            }
+            const reduce = reduceTextHTML(info, diseases);
+            return html + (reduce ? `<div style="margin: -4px 0 12px;">${reduce}</div>` : '');
+        }
+
         function scaleAmount(amountStr, servings, base) {
             base = base || 1;
             if (servings === base) return amountStr;
@@ -2171,7 +2267,11 @@
            const avoidSources = buildAvoidSources(allergyObjects, diseases);
 
             let html = '';
-            html += `<div class="modal-title">${recipeName}</div>`;
+            // 확인할 정보가 하나도 없으면 재료를 초록(안전)으로 칠하지 않아요
+            const nothingToCheck = allergyObjects.length === 0 && diseases.length === 0;
+            const verdictHtml = recipeVerdictHTML(recipe, allergyObjects, diseases);
+            html += `<div class="modal-title"${verdictHtml ? ' style="margin-bottom: 8px;"' : ''}>${recipeName}</div>`;
+            html += verdictHtml;
             html += `<div class="fam-who-slot" data-slot="modal"></div>`;
             const youngAge = youngestAgeBand();
             html += ageBannerHTML(youngAge);
@@ -2183,6 +2283,10 @@
             }
             if (recipe.calories) {
                 html += `<div style="font-size: 12px; color: #5A8B4A; font-weight: 700; margin-bottom: 12px;">약 ${recipe.calories}kcal (1인분 기준, 추정치)</div>`;
+            }
+            if (nothingToCheck) {
+                const typed = getActiveHealthText().trim() !== '';
+                html += `<div class="setup-note"><span><strong>아직 확인 전이에요.</strong><br>${typed ? '등록한 항목은 아직 지원하지 않아요. 성분표를 직접 확인해 주세요.' : '알레르기를 등록하면 재료마다 알려 드려요.'}</span><button type="button" onclick="goRegisterHealth()">${typed ? '내 정보' : '등록하기'}</button></div>`;
             }
             html += `<div class="section-title" style="display: flex; align-items: center; justify-content: space-between;">
                 <span>재료</span>
@@ -2218,7 +2322,7 @@
                 // 나이에 따라 달라지는 경고 (식물성 음료는 레시피당 한 번만)
                 const ageNote = ageNotesFor(ing, alternativeFoods, youngAge, allergyObjects.length > 0, kidDrinkShown);
                 if (ageNote.kidDrink) kidDrinkShown = true;
-                const className = kind === 'allergy' ? 'ingredient-warning' : 'ingredient-normal';
+                const className = nothingToCheck ? 'ingredient-unchecked' : kind === 'allergy' ? 'ingredient-warning' : 'ingredient-normal';
                 const requiredText = ing.required ? '' : '(선택)';
                 const warningMark = kind === 'allergy' ? '⚠️ ' : '';
                 const ingredientId = `ingredient_${recipeName}_${ingIdx}`;

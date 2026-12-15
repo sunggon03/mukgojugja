@@ -239,12 +239,12 @@ function recipeSafetyInfo(recipe, allergyObjects, diseaseKeys) {
 
 // 목록 카드 배지 (알레르기 기준만)
 function recipeBadgeHTML(info) {
-    const base = 'font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap;';
+    const base = 'font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap;';
     const m = {
-        safe: ['#E8F5E9', '#2E7D32', '알레르기 안전'],
-        maybe: ['#FFF4DC', '#B7791F', '🔎 성분표 확인'],
-        sub: ['#FFF1DD', '#B86A00', info && info.sub ? '대체하면 가능 · ' + info.sub + '개' : '대체하면 가능'],
-        block: ['#FFEBEE', '#DC3545', '대체 어려움']
+        safe: ['#E8F5E9', '#1F6B2A', '알레르기 안전'],
+        maybe: ['#FFF4DC', '#8A5A00', '🔎 성분표 확인'],
+        sub: ['#FFF1DD', '#8F5200', info && info.sub ? '대체하면 가능 · ' + info.sub + '개' : '대체하면 가능'],
+        block: ['#FFEBEE', '#B3202F', '대체 어려움']
     }[info && info.tier];
     return m ? '<span style="background: ' + m[0] + '; color: ' + m[1] + '; ' + base + '">' + m[2] + '</span>' : '';
 }
