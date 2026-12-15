@@ -17,6 +17,26 @@
             box-sizing: border-box;
         }
 
+        /* ===== 접근성 공통 (2026-12-16) ===== */
+        /* 글자처럼 보이던 누르는 곳을 진짜 버튼으로 바꾸면서, 모양은 그대로 두기 위한 초기화 */
+        :where(button.tap){appearance:none;-webkit-appearance:none;font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer;touch-action:manipulation;min-height:28px}
+        :where(button.tap-b){display:block;width:100%}
+        :where(h1,h2,h3){font-size:inherit;font-weight:inherit}
+        .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+        .skip-link{position:fixed;top:8px;left:8px;z-index:5000;background:#fff;color:#1F3D0F;font-size:16px;font-weight:700;padding:12px 16px;border-radius:8px;transform:translateY(-200%)}
+        .skip-link:focus{transform:none}
+        /* 키보드로 고른 곳을 또렷하게 (손가락·마우스로 누를 때는 안 보여요) */
+        :focus-visible{outline:3px solid #1F5FA8;outline-offset:2px}
+        [tabindex="-1"]:focus{outline:none}
+        .pill40{min-height:40px}
+        .safety-filter-toggle input{width:24px;height:24px;accent-color:#4A7A3D}
+        .safety-filter-toggle label{flex:1;cursor:pointer;padding:4px 0}
+        .src-link{display:inline-block;padding:5px 0}
+        .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;line-height:1;flex-shrink:0;text-align:center}
+        .check-label{display:flex;align-items:center;gap:7px;min-height:44px;font-size:15px;cursor:pointer}
+        .check-label input{width:20px;height:20px;accent-color:#4A7A3D}
+        @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background: #f8f9fa;
@@ -69,12 +89,16 @@
             border-bottom-color: #2B3E2F;
         }
 
+        .nav-link { min-width: 28px; text-align: center; }
+        .nav-link[aria-current="page"] { border-bottom-color: #2B3E2F; font-weight: 700; }
+
         .more-btn {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: #2B3E2F;
             background: rgba(255,255,255,0.6);
             padding: 8px 14px;
+            min-height: 40px;
             border-radius: 20px;
             cursor: pointer;
             white-space: nowrap;
@@ -128,6 +152,10 @@
         }
 
         .more-panel-close {
+            width: 44px;
+            height: 44px;
+            margin: -10px -12px -10px 0;
+            text-align: center;
             font-size: 18px;
             color: #2B3E2F;
             cursor: pointer;
@@ -138,9 +166,9 @@
         }
 
         .more-cat-label {
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
-            color: #999;
+            color: #666;
             margin: 16px 0 8px;
         }
 
@@ -149,7 +177,7 @@
             border: 1px solid #E8E3DD;
             border-radius: 10px;
             padding: 12px 14px;
-            font-size: 13px;
+            font-size: 14px;
             color: #2B3E2F;
             margin-bottom: 8px;
             display: flex;
@@ -169,7 +197,7 @@
             position: fixed;
             bottom: 0; left: 0; right: 0;
             background: #8FB878;
-            padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+            padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
             z-index: 500;
             box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
         }
@@ -177,14 +205,16 @@
         .bottom-nav-item {
             flex: 1;
             text-align: center;
-            color: #3B6D11;
-            font-size: 10px;
+            border-radius: 10px;
+            padding: 4px 0;
+            color: #1F3D0F;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
         }
 
         .bottom-nav-item.active {
-            color: #1F3D0F;
+            background: rgba(255,255,255,0.5);
             font-weight: 700;
         }
 
@@ -201,7 +231,7 @@
             width: 54px;
             height: 54px;
             border-radius: 50%;
-            background: #5A8B4A;
+            background: #4A7A3D;
             color: white;
             font-size: 24px;
             display: flex;
@@ -218,7 +248,7 @@
             right: -4px;
             background: #DC3545;
             color: white;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
             min-width: 18px;
             height: 18px;
@@ -266,10 +296,11 @@
         }
 
         .carousel-cat-tab {
+            min-height: 40px;
             background: #ffffff;
             border: 1px solid #E8E3DD;
             color: #666;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
             padding: 7px 14px;
             border-radius: 20px;
@@ -277,9 +308,9 @@
         }
 
         .carousel-cat-tab.active {
-            background: #5A8B4A;
+            background: #4A7A3D;
             color: white;
-            border-color: #5A8B4A;
+            border-color: #4A7A3D;
         }
 
         .carousel-track {
@@ -316,7 +347,7 @@
         }
 
         .home-recipe-row .recipe-card {
-            flex: 0 0 220px;
+            flex: 0 0 256px;
             scroll-snap-align: start;
             margin-bottom: 0;
         }
@@ -325,7 +356,7 @@
             display: inline-block;
             background: #EAF3DE;
             color: #3B6D11;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: 20px;
@@ -340,13 +371,13 @@
         }
 
         .carousel-desc {
-            font-size: 12px;
-            color: #8A897E;
+            font-size: 13px;
+            color: #66655C;
         }
 
         .carousel-empty {
-            font-size: 13px;
-            color: #999;
+            font-size: 14px;
+            color: #666;
             padding: 20px 0;
         }
 
@@ -354,7 +385,7 @@
             background: #ffffff;
             border: 1px solid #8FB878;
             color: #3B6D11;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             padding: 8px 18px;
             border-radius: 20px;
@@ -367,8 +398,16 @@
 
         .fav-star {
             cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
+            width: 44px;
+            height: 44px;
+            margin: -12px 0 -12px -14px;
+            text-align: center;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
+        .recipe-card-title .fav-star + .tap { vertical-align: middle; }
+        .recipe-card-title, .carousel-title, .verdict-row { word-break: keep-all; }
 
         .page {
             display: none;
@@ -399,21 +438,21 @@
         input[type="text"], textarea {
             flex: 1;
             padding: 12px;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #85857C;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 16px;
             font-family: inherit;
         }
 
         input[type="text"]:focus, textarea:focus {
-            outline: none;
-            border-color: #5A8B4A;
-            box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.1);
+            outline: 3px solid #1F5FA8;
+            outline-offset: 1px;
+            border-color: #4A7A3D;
         }
 
         .btn-search {
             padding: 12px 24px;
-            background: #5A8B4A;
+            background: #4A7A3D;
             color: white;
             border: none;
             border-radius: 8px;
@@ -424,7 +463,7 @@
         }
 
         .btn-search:hover {
-            background: #4a7a3d;
+            background: #3B6532;
             transform: translateY(-2px);
         }
 
@@ -464,7 +503,7 @@
 
         .recipe-card-body {
             padding: 16px;
-            font-size: 13px;
+            font-size: 14px;
             color: #666;
             line-height: 1.6;
         }
@@ -474,32 +513,37 @@
 
         /* ===== 가족 등록 ===== */
         .fam-who{background:#FAF8F5;border:1px solid #E8E3DD;border-radius:12px;padding:10px 12px;margin:0 0 12px}
-        .fam-who-title{font-size:12px;font-weight:700;color:#2B3E2F;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-        .fam-who-title a{font-size:11px;font-weight:600;color:#5A8B4A;cursor:pointer;text-decoration:none}
+        .fam-who-title{font-size:13px;font-weight:700;color:#2B3E2F;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+        .fam-who-title a{font-size:13px;font-weight:600;color:#3F6F33;cursor:pointer;text-decoration:none}
         .fam-who-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-        .fam-who-btn{flex:none;border:1.5px solid #E8E3DD;background:#fff;border-radius:12px;padding:5px 10px;font-size:12px;font-weight:700;color:#888;cursor:pointer;white-space:nowrap}
-        .fam-who-btn.on{border-color:#5A8B4A;background:#EAF3DE;color:#2b5a1f}
-        .fam-who-sum{font-size:11px;color:#666;margin-top:6px;line-height:1.5}
-        .fam-age-banner{background:#fff3f8;border:1.5px solid #e9a3c0;color:#8a1f4e;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;margin:0 0 12px;line-height:1.5}
-        .fam-note-kid{font-size:11px;color:#8a5a00;background:#FFF4DC;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
-        .fam-note-stop{font-size:11px;color:#a1232f;background:#FDECEC;border-radius:6px;padding:6px 8px;margin:6px 0;font-weight:600;line-height:1.5}
+        .fam-who-btn{flex:none;border:1.5px solid #E8E3DD;background:#fff;border-radius:12px;padding:5px 10px;font-size:13px;font-weight:700;color:#666;cursor:pointer;white-space:nowrap}
+        .fam-who-btn.on{border-color:#4A7A3D;background:#EAF3DE;color:#2b5a1f}
+        .fam-who-sum{font-size:13px;color:#666;margin-top:6px;line-height:1.5}
+        .fam-age-banner{background:#fff3f8;border:1.5px solid #e9a3c0;color:#8a1f4e;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;margin:0 0 12px;line-height:1.5}
+        .fam-note-kid{font-size:13px;color:#8a5a00;background:#FFF4DC;border-radius:6px;padding:6px 8px;margin:6px 0;line-height:1.5}
+        .fam-note-stop{font-size:13px;color:#a1232f;background:#FDECEC;border-radius:6px;padding:6px 8px;margin:6px 0;font-weight:600;line-height:1.5}
         .fam-chips{display:flex;flex-wrap:wrap;gap:6px}
-        .fam-chip{font-size:13px;font-weight:600;border:1.5px solid #E8E3DD;background:#fff;color:#777;border-radius:99px;padding:5px 12px;cursor:pointer}
-        .fam-chip.on{border-color:#5A8B4A;color:#2b5a1f;background:#EAF3DE}
-        .fam-chip.red.on{border-color:#DC3545;color:#DC3545;background:#FDECEC}
+        .fam-chip{font-size:14px;font-weight:600;border:1.5px solid #E8E3DD;background:#fff;color:#5F5F5F;border-radius:99px;padding:5px 12px;cursor:pointer}
+        .fam-chip.on{border-color:#4A7A3D;color:#2b5a1f;background:#EAF3DE}
+        .fam-chip.red.on{border-color:#DC3545;color:#B3202F;background:#FDECEC}
         .fam-chip.blue.on{border-color:#3B7DD8;color:#1F5FA8;background:#EAF2FC}
-        .fam-label{font-size:12px;font-weight:700;color:#666;margin:14px 0 6px}
+        .fam-label{font-size:13px;font-weight:700;color:#666;margin:14px 0 6px}
         .fam-mem{display:flex;align-items:center;gap:10px;border:1px solid #E8E3DD;border-radius:12px;padding:10px 12px;margin:8px 0}
         .fam-av{width:36px;height:36px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
-        .fam-mem-info{flex:1;min-width:0;font-size:12px;color:#777}.fam-mem-info b{display:block;color:#2B3E2F;font-size:14px}
-        .fam-mem-act{font-size:12px;color:#5A8B4A;font-weight:600;cursor:pointer;margin-left:6px;white-space:nowrap}
-        .fam-btn{display:block;width:100%;background:#5A8B4A;color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:700;margin-top:12px;cursor:pointer}
-        .fam-btn:disabled{background:#b9c7b3;cursor:not-allowed}
-        .fam-btn.ghost{background:#fff;color:#5A8B4A;border:1.5px solid #5A8B4A}
+        .fam-mem-info{flex:1;min-width:0;font-size:13px;color:#5F5F5F}.fam-mem-info b{display:block;color:#2B3E2F;font-size:14px}
+        .fam-who-title button,.fam-mem-act{min-height:40px;padding:0 6px}
+        .fam-who-title button{color:#3F6F33;font-weight:600}
+        .fam-who-btn,.fam-chip{min-height:40px}
+        .ing-open{min-height:32px}
+        .fam-label{display:block}
+        .fam-mem-act{font-size:13px;color:#3F6F33;font-weight:600;cursor:pointer;margin-left:6px;white-space:nowrap}
+        .fam-btn{display:block;width:100%;background:#4A7A3D;color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:700;margin-top:12px;cursor:pointer}
+        .fam-btn:disabled{background:#DDE5D6;color:#33402C;cursor:not-allowed}
+        .fam-btn.ghost{background:#fff;color:#3F6F33;border:1.5px solid #4A7A3D}
         .fam-btn.danger{background:#fff;color:#c5192d;border:1.5px solid #f0b8be;font-weight:600}
-        .fam-notice{background:#EAF2FC;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;color:#2B3E2F}
+        .fam-notice{background:#EAF2FC;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:#2B3E2F}
         .fam-notice ul{margin:6px 0 0;padding-left:18px}
-        .fam-warn{font-size:12px;color:#B7791F;background:#FFF4DC;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.5}
+        .fam-warn{font-size:13px;color:#8A5A00;background:#FFF4DC;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.5}
         .fam-switch{display:flex;align-items:center;justify-content:space-between;background:#FAF8F5;border:1px solid #E8E3DD;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600}
         .fam-switch input{width:20px;height:20px}
 
@@ -532,15 +576,25 @@
         }
 
         .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
+            /* 내용을 내려도 닫기 버튼이 위에 남아 있게 */
+            position: sticky;
+            top: -8px;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            margin: -12px -12px -32px auto;
+            border-radius: 50%;
+            background: #fff;
             font-size: 24px;
             cursor: pointer;
-            color: #999;
+            color: #666;
         }
 
         .modal-title {
+            padding-right: 40px;
             font-size: 22px;
             font-weight: 700;
             margin-bottom: 20px;
@@ -559,7 +613,7 @@
             padding: 12px;
             margin-bottom: 8px;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 14px;
             display: flex;
             flex-direction: column; /* 재료 줄 아래로 펼침/성분표 안내가 붙도록 (가로로 붙어 이름이 찌그러지던 문제 수정) */
             align-items: stretch;
@@ -567,7 +621,7 @@
 
         .ingredient-normal {
             background: #EAF3DE;
-            border-left: 3px solid #5A8B4A;
+            border-left: 3px solid #4A7A3D;
         }
 
         /* 알레르기·질환을 아직 등록하지 않았을 때: 초록(안전)으로 보이지 않게 회색 */
@@ -581,8 +635,8 @@
         .setup-note button{background:#4A7A3D;color:#fff;font-weight:700;border:0;border-radius:8px;padding:12px 14px;white-space:nowrap}
         .hidden-note{grid-column:1/-1;background:#F5F3EE;border:1px solid #DDD6CB;border-radius:12px;padding:16px;text-align:center;font-size:14px;line-height:1.6;color:#2B3E2F}
         .hidden-note button{background:none;border:0;color:#3B6D11;font-weight:700;text-decoration:underline;padding:8px 12px}
-        .reduce-text{color:#1F5FA8;font-size:13px;font-weight:700;margin-top:8px}
-        .reduce-note{background:#EAF1F8;color:#2B4A6B;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;margin-bottom:14px}
+        .reduce-text{color:#1F5FA8;font-size:14px;font-weight:700;margin-top:8px}
+        .reduce-note{background:#EAF1F8;color:#2B4A6B;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;margin-bottom:14px}
         .verdict-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px;line-height:1.5;color:#2B3E2F;margin-bottom:12px}
 
         .ingredient-warning {
@@ -594,9 +648,9 @@
             padding: 12px;
             margin-bottom: 8px;
             background: #f8f9fa;
-            border-left: 3px solid #5A8B4A;
+            border-left: 3px solid #4A7A3D;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.6;
         }
 
@@ -608,12 +662,13 @@
         }
 
         .category-tab {
+            min-height: 40px;
             padding: 8px 16px;
             background: #f0f0f0;
             border: 1px solid #e0e0e0;
             border-radius: 20px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
             transition: all 0.3s;
         }
@@ -623,9 +678,9 @@
         }
 
         .category-tab.active {
-            background: #5A8B4A;
+            background: #4A7A3D;
             color: white;
-            border-color: #5A8B4A;
+            border-color: #4A7A3D;
         }
 
         .safety-filter-toggle {
@@ -636,7 +691,7 @@
             padding: 12px;
             background: #EAF3DE;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 14px;
         }
 
         input[type="checkbox"] {
@@ -695,7 +750,7 @@
             }
 
             .carousel-tag {
-                font-size: 12px;
+                font-size: 13px;
                 padding: 5px 11px;
             }
 
@@ -797,7 +852,7 @@
             border: 1px solid #E8E3DD;
             border-radius: 20px;
             padding: 7px 16px;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: #3B6D11;
         }
@@ -824,65 +879,68 @@
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="navbar-brand" onclick="showPage('home');">🍽️ 먹고죽자!</div>
+    <a class="skip-link" href="#main" onclick="event.preventDefault(); focusPageTitle();">본문으로 건너뛰기</a>
+    <nav class="navbar" aria-label="위쪽 메뉴">
+        <button type="button" class="tap navbar-brand" onclick="showPage('home');">🍽️ 먹고죽자!</button>
         <div class="navbar-nav">
-            <div class="nav-link" onclick="showPage('home');">홈</div>
-            <div class="nav-link" onclick="showPage('recipeBook');">📖 레시피북</div>
-            <div class="nav-link" onclick="showPage('search');">🔍 재료 점검</div>
-            <div class="nav-link" onclick="showPage('profile');">👤 내 정보</div>
+            <button type="button" class="tap nav-link" data-page="home" onclick="showPage('home');">홈</button>
+            <button type="button" class="tap nav-link" data-page="recipeBook" onclick="showPage('recipeBook');">📖 레시피북</button>
+            <button type="button" class="tap nav-link" data-page="search" onclick="showPage('search');">🔍 재료 점검</button>
+            <button type="button" class="tap nav-link" data-page="profile" onclick="showPage('profile');">👤 내 정보</button>
         </div>
-        <div class="more-btn" onclick="toggleMoreMenu();">☰ 더보기</div>
+        <button type="button" class="tap more-btn" aria-haspopup="dialog" onclick="toggleMoreMenu();">☰ 더보기</button>
     </nav>
 
     <!-- 더보기 패널 -->
     <div id="moreOverlay" class="more-overlay" onclick="toggleMoreMenu();"></div>
-    <div id="morePanel" class="more-panel">
+    <div id="morePanel" class="more-panel" role="dialog" aria-modal="true" aria-label="더보기" tabindex="-1">
         <div class="more-panel-header">
-            <div class="more-panel-title">더보기</div>
-            <div class="more-panel-close" onclick="toggleMoreMenu();">✕</div>
+            <h2 class="more-panel-title">더보기</h2>
+            <button type="button" class="tap more-panel-close" aria-label="더보기 닫기" onclick="toggleMoreMenu();">✕</button>
         </div>
         <div class="more-panel-body">
             <div class="more-cat-label">내 계정</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); showPage('profile');"><span class="more-ic">👤</span>내 정보 (알레르기·기저질환 관리)</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); openFamily();"><span class="more-ic">👨‍👩‍👧</span>가족 등록 (같이 먹는 가족 함께 확인)</div>
-            <div class="more-menu-row" id="moreLoginRow" onclick="signInWithGoogle(); toggleMoreMenu();"><span class="more-ic">🔑</span>Google로 로그인</div>
-            <div class="more-menu-row" id="moreLogoutRow" style="display:none;" onclick="toggleMoreMenu(); signOutUser();"><span class="more-ic">🔑</span>로그아웃</div>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); showPage('profile');"><span class="more-ic" aria-hidden="true">👤</span>내 정보 (알레르기·기저질환 관리)</button>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); openFamily();"><span class="more-ic" aria-hidden="true">👨‍👩‍👧</span>가족 등록 (같이 먹는 가족 함께 확인)</button>
+            <button type="button" class="tap tap-b more-menu-row" id="moreLoginRow" onclick="signInWithGoogle(); toggleMoreMenu();"><span class="more-ic" aria-hidden="true">🔑</span>Google로 로그인</button>
+            <button type="button" class="tap tap-b more-menu-row" id="moreLogoutRow" style="display:none;" onclick="toggleMoreMenu(); signOutUser();"><span class="more-ic" aria-hidden="true">🔑</span>로그아웃</button>
 
             <div class="more-cat-label">나의 활동</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); openInfo('recent');"><span class="more-ic">🕘</span>최근 본 레시피</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); showPage('recipeBook'); toggleFavoritesFilter(true);"><span class="more-ic">⭐</span>즐겨찾기 (레시피북 바로가기)</div>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); openInfo('recent');"><span class="more-ic" aria-hidden="true">🕘</span>최근 본 레시피</button>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); showPage('recipeBook'); toggleFavoritesFilter(true);"><span class="more-ic" aria-hidden="true">⭐</span>즐겨찾기 (레시피북 바로가기)</button>
 
             <div class="more-cat-label">도구</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); showPage('shoppingList');"><span class="more-ic">🛒</span>장바구니</div>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); showPage('shoppingList');"><span class="more-ic" aria-hidden="true">🛒</span>장바구니</button>
 
                         <div class="more-cat-label">기타</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); openInfo('about');"><span class="more-ic">ℹ️</span>서비스 소개 · 이용 안내</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); openInfo('privacy');"><span class="more-ic">🔒</span>개인정보 안내</div>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); openInfo('about');"><span class="more-ic" aria-hidden="true">ℹ️</span>서비스 소개 · 이용 안내</button>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); openInfo('privacy');"><span class="more-ic" aria-hidden="true">🔒</span>개인정보 안내</button>
 
             <div class="more-cat-label">관리</div>
-            <div class="more-menu-row" onclick="toggleMoreMenu(); openAdminReview();"><span class="more-ic">🔧</span>관리</div>
+            <button type="button" class="tap tap-b more-menu-row" onclick="toggleMoreMenu(); openAdminReview();"><span class="more-ic" aria-hidden="true">🔧</span>관리</button>
         </div>
     </div>
 
     <!-- 모바일 하단 네비게이션 -->
-    <div class="bottom-nav">
-        <div class="bottom-nav-item active" data-page="home" onclick="showPage('home');"><span class="bn-icon">🏠</span>홈</div>
-        <div class="bottom-nav-item" data-page="recipeBook" onclick="showPage('recipeBook');"><span class="bn-icon">📖</span>레시피북</div>
-        <div class="bottom-nav-item" data-page="search" onclick="showPage('search');"><span class="bn-icon">🔍</span>재료 점검</div>
-        <div class="bottom-nav-item" data-page="profile" onclick="showPage('profile');"><span class="bn-icon">👤</span>내정보</div>
-    </div>
+    <nav class="bottom-nav" aria-label="아래쪽 메뉴">
+        <button type="button" class="tap bottom-nav-item active" data-page="home" onclick="showPage('home');"><span class="bn-icon" aria-hidden="true">🏠</span>홈</button>
+        <button type="button" class="tap bottom-nav-item" data-page="recipeBook" onclick="showPage('recipeBook');"><span class="bn-icon" aria-hidden="true">📖</span>레시피북</button>
+        <button type="button" class="tap bottom-nav-item" data-page="search" onclick="showPage('search');"><span class="bn-icon" aria-hidden="true">🔍</span>재료 점검</button>
+        <button type="button" class="tap bottom-nav-item" data-page="profile" onclick="showPage('profile');"><span class="bn-icon" aria-hidden="true">👤</span>내정보</button>
+    </nav>
 
     <!-- 장바구니 플로팅 버튼 -->
-    <div id="cartFab" class="cart-fab" onclick="showPage('shoppingList');">
+    <button type="button" id="cartFab" class="tap cart-fab" aria-label="장바구니" onclick="showPage('shoppingList');">
         🛒
         <span id="cartFabBadge" class="cart-fab-badge" style="display: none;">0</span>
-    </div>
+    </button>
 
     <!-- 홈 페이지 -->
+        <main id="main">
         <div id="home" class="page active">
+        <h1 class="sr-only" tabindex="-1">먹고죽자! 홈, 알레르기·기저질환을 함께 확인하며 고르는 레시피</h1>
         <div class="home-intro">
-            <div class="home-intro-title">🍽️ 먹고죽자!</div>
+            <div class="home-intro-title" aria-hidden="true">🍽️ 먹고죽자!</div>
             <div class="home-intro-sub">알레르기·기저질환을 함께 확인하며 고르는 레시피</div>
             <div class="home-intro-stats">
                 <span class="home-intro-stat">한식·양식·일식·중식·디저트</span>
@@ -894,42 +952,42 @@
         <div class="fam-who-slot" data-slot="home" style="padding: 0 16px;"></div>
 
         <div class="home-section home-section-a">
-            <div class="section-label-home" style="margin-top: 0;">오늘 뭐 먹지? 🎲</div>
-            <div class="carousel-cat-row">
-                <div class="carousel-cat-tab active" data-cat="all" onclick="selectCarouselCategory('all', this);">전체</div>
-                <div class="carousel-cat-tab" data-cat="한식" onclick="selectCarouselCategory('한식', this);">한식</div>
-                <div class="carousel-cat-tab" data-cat="양식" onclick="selectCarouselCategory('양식', this);">양식</div>
-                <div class="carousel-cat-tab" data-cat="일식" onclick="selectCarouselCategory('일식', this);">일식</div>
-                <div class="carousel-cat-tab" data-cat="중식" onclick="selectCarouselCategory('중식', this);">중식</div>
-                <div class="carousel-cat-tab" data-cat="디저트" onclick="selectCarouselCategory('디저트', this);">디저트</div>
+            <h2 class="section-label-home" style="margin-top: 0;">오늘 뭐 먹지? 🎲</h2>
+            <div class="carousel-cat-row" role="group" aria-label="추천 음식 종류">
+                <button type="button" class="tap carousel-cat-tab active" aria-pressed="true" data-cat="all" onclick="selectCarouselCategory('all', this);">전체</button>
+                <button type="button" class="tap carousel-cat-tab" aria-pressed="false" data-cat="한식" onclick="selectCarouselCategory('한식', this);">한식</button>
+                <button type="button" class="tap carousel-cat-tab" aria-pressed="false" data-cat="양식" onclick="selectCarouselCategory('양식', this);">양식</button>
+                <button type="button" class="tap carousel-cat-tab" aria-pressed="false" data-cat="일식" onclick="selectCarouselCategory('일식', this);">일식</button>
+                <button type="button" class="tap carousel-cat-tab" aria-pressed="false" data-cat="중식" onclick="selectCarouselCategory('중식', this);">중식</button>
+                <button type="button" class="tap carousel-cat-tab" aria-pressed="false" data-cat="디저트" onclick="selectCarouselCategory('디저트', this);">디저트</button>
             </div>
             <div id="carouselTrack" class="carousel-track"></div>
             <div style="text-align: center;">
-                <button class="carousel-refresh-btn" onclick="renderCarousel(); resetCarouselAutoPlay();">🔄 다른 추천 보기</button>
+                <button class="carousel-refresh-btn" onclick="nextCarousel()">🔄 다른 추천 보기</button>
             </div>
         </div>
 
         <div class="home-section home-section-b">
             <div class="section-label-home" style="margin-top: 0; display: flex; align-items: center; justify-content: space-between;">
-                <span>📖 레시피 북</span>
-                <span onclick="showPage('recipeBook');" style="font-size: 13px; font-weight: 600; color: #5A8B4A; cursor: pointer;">전체 보기 →</span>
+                <h2>📖 레시피 북</h2>
+                <button type="button" class="tap" onclick="showPage('recipeBook');" style="min-height: 44px; margin: -12px 0; font-size: 14px; font-weight: 600; color: #3F6F33; cursor: pointer;">전체 보기 →</button>
             </div>
             <div id="homeRecipeGrid" class="home-recipe-row"></div>
         </div>
 
         <div class="home-section home-section-a" style="margin-bottom: 20px;">
-            <div class="section-label-home" style="margin-top: 0;">🩺 내 알레르기 · 기저질환</div>
+            <h2 class="section-label-home" style="margin-top: 0;">🩺 내 알레르기 · 기저질환</h2>
             <div style="background: #FAF8F5; border: 1px solid #E8E3DD; border-radius: 12px; padding: 16px;">
-                <div id="homeHealthDisplay" style="font-size: 13px; color: #2B3E2F; margin-bottom: 10px; line-height: 1.6;">
+                <div id="homeHealthDisplay" style="font-size: 14px; color: #2B3E2F; margin-bottom: 10px; line-height: 1.6;">
                     등록된 정보가 없어요.
                 </div>
                 <div class="wheat-ask-slot"></div>
-                <div id="homeHealthUnrecognized" style="display: none; font-size: 12px; color: #B7791F; background: #FFF4DC; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5;"></div>
-                <span onclick="showPage('profile');" style="font-size: 13px; font-weight: 600; color: #5A8B4A; cursor: pointer;">내 정보에서 수정하기 →</span>
+                <div id="homeHealthUnrecognized" style="display: none; font-size: 13px; color: #8A5A00; background: #FFF4DC; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5;"></div>
+                <button type="button" class="tap" onclick="showPage('profile');" style="min-height: 44px; margin: -8px 0; font-size: 14px; font-weight: 600; color: #3F6F33; cursor: pointer;">내 정보에서 수정하기 →</button>
             </div>
         </div>
 
-        <div style="padding: 4px 20px 24px; font-size: 11px; color: #999; line-height: 1.6; text-align: center;">먹고죽자!는 의료 조언이 아니에요. 시판 제품은 원재료·알레르기 표시를 꼭 확인하세요.<br><span onclick="openInfo('about')" style="color: #5A8B4A; cursor: pointer; text-decoration: underline;">이용 안내</span> · <span onclick="openInfo('privacy')" style="color: #5A8B4A; cursor: pointer; text-decoration: underline;">개인정보 안내</span></div>
+        <div style="padding: 4px 20px 24px; font-size: 13px; color: #666; line-height: 1.6; text-align: center;">먹고죽자!는 의료 조언이 아니에요. 시판 제품은 원재료·알레르기 표시를 꼭 확인하세요.<br><button type="button" class="tap" onclick="openInfo('about')" style="min-height: 32px; padding: 0 4px; color: #3F6F33; cursor: pointer; text-decoration: underline;">이용 안내</button> · <button type="button" class="tap" onclick="openInfo('privacy')" style="min-height: 32px; padding: 0 4px; color: #3F6F33; cursor: pointer; text-decoration: underline;">개인정보 안내</button></div>
     </div>
 
     <!-- 검색 페이지 -->
@@ -937,8 +995,8 @@
         <div class="search-section">
             <div class="search-grid-layout">
                 <div>
-                    <div class="search-title">🛡️ 대체식품 찾기</div>
-                    <div style="margin-bottom: 20px; padding: 16px; background: #EAF3DE; border-radius: 8px; color: #3B6D11; font-size: 13px; line-height: 1.6;">
+                    <h1 class="search-title" tabindex="-1">🛡️ 대체식품 찾기</h1>
+                    <div style="margin-bottom: 20px; padding: 16px; background: #EAF3DE; border-radius: 8px; color: #3B6D11; font-size: 14px; line-height: 1.6;">
                         <div style="font-weight: 500; margin-bottom: 8px;">📋 사용 방법:</div>
                         <div>1. 재료를 쉼표(,)로 구분해 입력 (예: 우유 200ml, 버터 30g). 줄바꿈은 Shift+Enter</div>
                         <div>2. Enter 키를 누르거나 "분석하기" 버튼 클릭</div>
@@ -946,34 +1004,34 @@
                     </div>
 
                     <div style="margin-bottom: 20px;">
-                        <textarea id="ingredientInput" enterkeyhint="search" placeholder="재료를 입력하고 Enter를 누르세요 (여러 개는 쉼표로 구분):&#10;우유 200ml, 버터 30g, 계란 2개" style="width: 100%; height: 120px;"></textarea>
+                        <textarea id="ingredientInput" aria-label="확인할 재료, 쉼표로 구분" enterkeyhint="search" placeholder="재료를 입력하고 Enter를 누르세요 (여러 개는 쉼표로 구분):&#10;우유 200ml, 버터 30g, 계란 2개" style="width: 100%; height: 120px;"></textarea>
                     </div>
 
                     <button class="btn-search" onclick="analyzeIngredients()" style="width: 100%; margin-bottom: 20px;">분석하기</button>
 
                     <div id="analysisResults" style="display: none; margin-top: 20px;">
-                        <div style="font-size: 14px; font-weight: 600; margin-bottom: 16px;">📊 분석 결과:</div>
+                        <h2 id="analysisTitle" tabindex="-1" style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">📊 분석 결과:</h2>
                         <div id="resultsContent" style="display: block; width: 100%;"></div>
                     </div>
 
-                    <div id="noAnalysisResults" style="display: none; text-align: center; padding: 40px; color: #888;">
+                    <div id="noAnalysisResults" style="display: none; text-align: center; padding: 40px; color: #666;">
                         <div style="font-size: 48px; margin-bottom: 12px;">🔎</div>
                         <div style="font-size: 16px; font-weight: 500;">분석 결과가 없습니다</div>
-                        <div style="font-size: 13px; margin-top: 8px;">재료를 입력하고 분석해보세요</div>
+                        <div style="font-size: 14px; margin-top: 8px;">재료를 입력하고 분석해보세요</div>
                     </div>
                 </div>
 
                 <div id="avoidFoodsDesktop" class="avoid-panel">
-                    <div onclick="toggleAvoidFoods()" style="padding: 12px 16px; background: #f5f5f5; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
-                        <div style="font-weight: 600; color: #333;">🚨 피해야할 음식 <span id="avoidFoodsCount" style="font-size: 12px; font-weight: 500; color: #999;"></span></div>
-                        <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666;">
+                    <button type="button" class="tap tap-b" id="avoidFoodsBtn" aria-expanded="false" onclick="toggleAvoidFoods()" style="padding: 12px 16px; background: #f5f5f5; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+                        <div style="font-weight: 600; color: #333;">🚨 피해야할 음식 <span id="avoidFoodsCount" style="font-size: 13px; font-weight: 500; color: #666;"></span></div>
+                        <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #666;">
                             <span id="avoidFoodsToggleLabel">더보기</span>
                             <span id="avoidFoodsToggle" style="font-size: 14px; transition: transform 0.2s;">▼</span>
                         </div>
-                    </div>
+                    </button>
                     <div id="avoidFoodsContent" style="display: none; padding: 14px 16px; border-top: 1px solid #e0e0e0; background: #fff;">
-                        <div id="avoidFoodsList" style="font-size: 13px; line-height: 1.8; color: #666;">
-                            <div style="color: #999;">입력한 건강 정보가 없습니다</div>
+                        <div id="avoidFoodsList" style="font-size: 14px; line-height: 1.8; color: #666;">
+                            <div style="color: #666;">입력한 건강 정보가 없습니다</div>
                         </div>
                     </div>
                 </div>
@@ -984,33 +1042,33 @@
     <!-- 레시피 북 페이지 -->
     <div id="recipeBook" class="page">
         <div class="search-section">
-            <div class="search-title">📖 레시피 북</div>
+            <h1 class="search-title" tabindex="-1">📖 레시피 북</h1>
             <div class="fam-who-slot" data-slot="book"></div>
             
             <div style="margin-bottom: 16px;">
-                <input type="text" id="recipeBookSearch" placeholder="레시피 검색..." onkeyup="filterRecipeBook()" style="width: 100%;">
+                <input type="text" id="recipeBookSearch" aria-label="레시피 이름 검색" placeholder="레시피 검색..." onkeyup="filterRecipeBook()" style="width: 100%;">
             </div>
 
-            <div class="category-tabs">
-                <div class="category-tab active" onclick="selectCategory('all', this);">전체</div>
-                <div class="category-tab" onclick="selectCategory('한식', this);">한식</div>
-                <div class="category-tab" onclick="selectCategory('양식', this);">양식</div>
-                <div class="category-tab" onclick="selectCategory('일식', this);">일식</div>
-                <div class="category-tab" onclick="selectCategory('중식', this);">중식</div>
-                <div class="category-tab" onclick="selectCategory('디저트', this);">디저트</div>
+            <div class="category-tabs" role="group" aria-label="음식 종류">
+                <button type="button" class="tap category-tab active" aria-pressed="true" onclick="selectCategory('all', this);">전체</button>
+                <button type="button" class="tap category-tab" aria-pressed="false" onclick="selectCategory('한식', this);">한식</button>
+                <button type="button" class="tap category-tab" aria-pressed="false" onclick="selectCategory('양식', this);">양식</button>
+                <button type="button" class="tap category-tab" aria-pressed="false" onclick="selectCategory('일식', this);">일식</button>
+                <button type="button" class="tap category-tab" aria-pressed="false" onclick="selectCategory('중식', this);">중식</button>
+                <button type="button" class="tap category-tab" aria-pressed="false" onclick="selectCategory('디저트', this);">디저트</button>
             </div>
 
             <div style="margin: 14px 0;">
-                <div id="filterToggleBtn" onclick="toggleFilterPanel();" style="display: inline-flex; align-items: center; gap: 6px; background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: #2B3E2F; cursor: pointer;">
-                    ⚙️ 필터 <span id="filterCountBadge" style="display: none; background: #5A8B4A; color: white; font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 7px;">0</span>
-                </div>
+                <button type="button" class="tap" id="filterToggleBtn" aria-expanded="false" onclick="toggleFilterPanel();" style="display: inline-flex; align-items: center; gap: 6px; background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #2B3E2F; cursor: pointer;">
+                    ⚙️ 필터 <span id="filterCountBadge" style="display: none; background: #4A7A3D; color: white; font-size: 13px; font-weight: 700; border-radius: 10px; padding: 1px 7px;">0</span>
+                </button>
 
                 <div id="filterPanel" style="display: none; margin-top: 10px; background: #ffffff; border: 1px solid #E8E3DD; border-radius: 12px; padding: 14px;">
-                    <div style="font-size: 12px; font-weight: 700; color: #2B3E2F; margin-bottom: 8px;">난이도</div>
-                    <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-                        <span class="diff-filter-pill" data-diff="쉬움" onclick="toggleDifficultyFilter('쉬움', this);" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #666; cursor: pointer;">쉬움</span>
-                        <span class="diff-filter-pill" data-diff="보통" onclick="toggleDifficultyFilter('보통', this);" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #666; cursor: pointer;">보통</span>
-                        <span class="diff-filter-pill" data-diff="어려움" onclick="toggleDifficultyFilter('어려움', this);" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #666; cursor: pointer;">어려움</span>
+                    <div style="font-size: 13px; font-weight: 700; color: #2B3E2F; margin-bottom: 8px;">난이도</div>
+                    <div role="group" aria-label="난이도" style="display: flex; gap: 8px; margin-bottom: 14px;">
+                        <button type="button" class="tap diff-filter-pill pill40" aria-pressed="false" data-diff="쉬움" onclick="toggleDifficultyFilter('쉬움', this);" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #666; cursor: pointer;">쉬움</button>
+                        <button type="button" class="tap diff-filter-pill pill40" aria-pressed="false" data-diff="보통" onclick="toggleDifficultyFilter('보통', this);" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #666; cursor: pointer;">보통</button>
+                        <button type="button" class="tap diff-filter-pill pill40" aria-pressed="false" data-diff="어려움" onclick="toggleDifficultyFilter('어려움', this);" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #666; cursor: pointer;">어려움</button>
                     </div>
 
                     <div class="safety-filter-toggle" style="margin-bottom: 10px;">
@@ -1024,16 +1082,17 @@
                     </div>
 
                     <div id="sortRow" style="display: none; margin-top: 14px;">
-                        <div style="font-size: 12px; font-weight: 700; color: #2B3E2F; margin-bottom: 8px;">정렬</div>
-                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <span class="sort-pill" data-sort="default" onclick="setRecipeSort('default');" style="background: #5A8B4A; border: 1px solid #5A8B4A; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: white; cursor: pointer;">기본 순서</span>
-                            <span class="sort-pill" data-sort="reduce" onclick="setRecipeSort('reduce');" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #666; cursor: pointer;">줄일 재료 적은 순</span>
+                        <div style="font-size: 13px; font-weight: 700; color: #2B3E2F; margin-bottom: 8px;">정렬</div>
+                        <div role="group" aria-label="정렬" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="tap sort-pill pill40" aria-pressed="false" data-sort="default" onclick="setRecipeSort('default');" style="background: #4A7A3D; border: 1px solid #4A7A3D; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: white; cursor: pointer;">기본 순서</button>
+                            <button type="button" class="tap sort-pill pill40" aria-pressed="false" data-sort="reduce" onclick="setRecipeSort('reduce');" style="background: #F5F3EE; border: 1px solid #E8E3DD; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #666; cursor: pointer;">줄일 재료 적은 순</button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div id="reduceNote" class="reduce-note" style="display: none;"></div>
+            <h2 class="sr-only">레시피 목록</h2>
             <div id="recipeBookGrid" class="recipe-grid"></div>
         </div>
     </div>
@@ -1041,20 +1100,20 @@
     <!-- 내 정보 페이지 -->
     <div id="profile" class="page">
         <div class="search-section">
-            <div class="search-title">👤 내 건강 정보</div>
+            <h1 class="search-title" tabindex="-1">👤 내 건강 정보</h1>
 
             <!-- 로그인 영역 -->
             <div style="margin-bottom: 20px; padding: 14px 16px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee;">
                 <div id="authLoggedOut" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-                    <div style="font-size: 12px; color: #666;">로그인하면 건강정보가 계정에 저장되어 다른 기기에서도 이어서 쓸 수 있어요.</div>
-                    <button onclick="signInWithGoogle()" style="display: flex; align-items: center; gap: 6px; background: #fff; color: #3c4043; border: 1px solid #dadce0; padding: 8px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 500; white-space: nowrap;">
+                    <div style="font-size: 13px; color: #666;">로그인하면 건강정보가 계정에 저장되어 다른 기기에서도 이어서 쓸 수 있어요.</div>
+                    <button onclick="signInWithGoogle()" style="display: flex; align-items: center; gap: 6px; background: #fff; color: #3c4043; border: 1px solid #dadce0; padding: 8px 16px; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 500; white-space: nowrap;">
                         <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
                         Google로 로그인
                     </button>
                 </div>
                 <div id="authLoggedIn" style="display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-                    <div style="font-size: 13px; color: #333;">✅ <span id="authUserName" style="font-weight: 600;"></span>님으로 로그인됨</div>
-                    <button onclick="signOutUser()" style="background: #f5f5f5; color: #333; border: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; cursor: pointer;">로그아웃</button>
+                    <div style="font-size: 14px; color: #333;">✅ <span id="authUserName" style="font-weight: 600;"></span>님으로 로그인됨</div>
+                    <button onclick="signOutUser()" style="background: #f5f5f5; color: #333; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; cursor: pointer;">로그아웃</button>
                 </div>
             </div>
 
@@ -1063,45 +1122,45 @@
                     🩺 건강 정보 (알레르기 + 기저질환)
                 </div>
 
-                <div style="font-size: 13px; font-weight: 600; color: #2B3E2F; margin-bottom: 8px;">자주 있는 알레르기</div>
+                <h2 id="lblAllergy" style="font-size: 14px; font-weight: 600; color: #2B3E2F; margin-bottom: 4px;">자주 있는 알레르기</h2>
                 <div class="wheat-ask-slot"></div>
-                <div id="topAllergyGroup" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-allergy-cb" data-idx="0" onchange="onHealthCheckboxChange()"> 계란</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-allergy-cb" data-idx="1" onchange="onHealthCheckboxChange()"> 우유</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-allergy-cb" data-idx="2" onchange="onHealthCheckboxChange()"> 밀 알레르기</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-allergy-cb" data-idx="3" onchange="onHealthCheckboxChange()"> 대두</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-allergy-cb" data-idx="4" onchange="onHealthCheckboxChange()"> 갑각류</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-allergy-cb" data-idx="5" onchange="onHealthCheckboxChange()"> 글루텐(셀리악병)</label>
+                <div id="topAllergyGroup" role="group" aria-labelledby="lblAllergy" style="display: flex; flex-wrap: wrap; gap: 0 14px; margin-bottom: 16px;">
+                    <label class="check-label"><input type="checkbox" class="top-allergy-cb" data-idx="0" onchange="onHealthCheckboxChange()"> 계란</label>
+                    <label class="check-label"><input type="checkbox" class="top-allergy-cb" data-idx="1" onchange="onHealthCheckboxChange()"> 우유</label>
+                    <label class="check-label"><input type="checkbox" class="top-allergy-cb" data-idx="2" onchange="onHealthCheckboxChange()"> 밀 알레르기</label>
+                    <label class="check-label"><input type="checkbox" class="top-allergy-cb" data-idx="3" onchange="onHealthCheckboxChange()"> 대두</label>
+                    <label class="check-label"><input type="checkbox" class="top-allergy-cb" data-idx="4" onchange="onHealthCheckboxChange()"> 갑각류</label>
+                    <label class="check-label"><input type="checkbox" class="top-allergy-cb" data-idx="5" onchange="onHealthCheckboxChange()"> 글루텐(셀리악병)</label>
                 </div>
 
-                <div style="font-size: 13px; font-weight: 600; color: #2B3E2F; margin-bottom: 8px;">자주 있는 기저질환</div>
-                <div id="topDiseaseGroup" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-disease-cb" data-idx="0" onchange="onHealthCheckboxChange()"> 고콜레스테롤</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-disease-cb" data-idx="1" onchange="onHealthCheckboxChange()"> 고혈압</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-disease-cb" data-idx="2" onchange="onHealthCheckboxChange()"> 당뇨병</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-disease-cb" data-idx="3" onchange="onHealthCheckboxChange()"> 위산역류</label>
-                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;"><input type="checkbox" class="top-disease-cb" data-idx="4" onchange="onHealthCheckboxChange()"> 신장질환</label>
+                <h2 id="lblDisease" style="font-size: 14px; font-weight: 600; color: #2B3E2F; margin-bottom: 4px;">자주 있는 기저질환</h2>
+                <div id="topDiseaseGroup" role="group" aria-labelledby="lblDisease" style="display: flex; flex-wrap: wrap; gap: 0 14px; margin-bottom: 16px;">
+                    <label class="check-label"><input type="checkbox" class="top-disease-cb" data-idx="0" onchange="onHealthCheckboxChange()"> 고콜레스테롤</label>
+                    <label class="check-label"><input type="checkbox" class="top-disease-cb" data-idx="1" onchange="onHealthCheckboxChange()"> 고혈압</label>
+                    <label class="check-label"><input type="checkbox" class="top-disease-cb" data-idx="2" onchange="onHealthCheckboxChange()"> 당뇨병</label>
+                    <label class="check-label"><input type="checkbox" class="top-disease-cb" data-idx="3" onchange="onHealthCheckboxChange()"> 위산역류</label>
+                    <label class="check-label"><input type="checkbox" class="top-disease-cb" data-idx="4" onchange="onHealthCheckboxChange()"> 신장질환</label>
                 </div>
 
-                <div style="font-size: 13px; font-weight: 600; color: #2B3E2F; margin-bottom: 8px;">기타 (위에 없는 알레르기·기저질환, 쉼표로 구분)</div>
+                <label for="etcHealthInput" style="display: block; font-size: 14px; font-weight: 600; color: #2B3E2F; margin-bottom: 8px;">기타 (위에 없는 알레르기·기저질환, 쉼표로 구분)</label>
                 <textarea id="etcHealthInput" placeholder="예: 땅콩 알레르기, 통풍" onchange="onHealthCheckboxChange()" style="width: 100%; height: 60px; resize: vertical;"></textarea>
-                <div id="healthUnrecognized" style="display: none; font-size: 12px; color: #B7791F; background: #FFF4DC; border-radius: 8px; padding: 8px 10px; margin-top: 6px; line-height: 1.5;"></div>
+                <div id="healthUnrecognized" role="status" style="display: none; font-size: 13px; color: #8A5A00; background: #FFF4DC; border-radius: 8px; padding: 8px 10px; margin-top: 6px; line-height: 1.5;"></div>
 
                 <textarea id="healthInput" style="display: none;"></textarea>
 
-                <div style="font-size: 13px; font-weight: 600; color: #2B3E2F; margin: 16px 0 8px;">🎂 나이 구간 <span style="font-weight: 400; font-size: 12px; color: #888;">(꿀·식물성 음료처럼 나이에 따라 달라지는 경고에 써요)</span></div>
-                <div id="meAgeChips" class="fam-chips"></div>
+                <div style="font-size: 14px; font-weight: 600; color: #2B3E2F; margin: 16px 0 8px;">🎂 나이 구간 <span style="font-weight: 400; font-size: 13px; color: #666;">(꿀·식물성 음료처럼 나이에 따라 달라지는 경고에 써요)</span></div>
+                <div id="meAgeChips" class="fam-chips" role="group" aria-label="내 나이 구간"></div>
 
-                <div onclick="openFamily()" style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; background: #FAF8F5; border: 1px solid #E8E3DD; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #2B3E2F; cursor: pointer;">
-                    <span>👨‍👩‍👧 <strong>가족 등록</strong> <span id="famProfileState" style="color: #888;"></span></span><span style="color: #5A8B4A;">›</span>
-                </div>
+                <button type="button" class="tap tap-b" onclick="openFamily()" style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; background: #FAF8F5; border: 1px solid #E8E3DD; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #2B3E2F; cursor: pointer;">
+                    <span>👨‍👩‍👧 <strong>가족 등록</strong> <span id="famProfileState" style="color: #666;"></span></span><span style="color: #3F6F33;">›</span>
+                </button>
             </div>
 
-            <div style="padding: 12px; background: #EAF3DE; border-left: 4px solid #5A8B4A; border-radius: 4px; font-size: 13px; color: #3B6D11;">
+            <div style="padding: 12px; background: #EAF3DE; border-left: 4px solid #4A7A3D; border-radius: 4px; font-size: 14px; color: #3B6D11;">
                 💡 입력한 조건에 맞는 재료는 레시피에 ⚠️ 표시되고, 대체식품과 피해야할 음식이 제안됩니다.
             </div>
 
-            <div style="margin-top: 16px; padding: 12px; background: #f5f5f5; border-radius: 8px; font-size: 12px; color: #666;">
+            <div style="margin-top: 16px; padding: 12px; background: #f5f5f5; border-radius: 8px; font-size: 13px; color: #666;">
                 <div style="font-weight: 500; margin-bottom: 6px;">💾 자동 저장</div>
                 <div>입력한 정보는 자동으로 저장되며, 언제든 수정할 수 있습니다.</div>
             </div>
@@ -1111,40 +1170,42 @@
     <!-- 장보기 리스트 페이지 -->
     <div id="shoppingList" class="page">
         <div class="search-section">
-            <div class="search-title">🛒 장바구니</div>
+            <h1 class="search-title" tabindex="-1">🛒 장바구니</h1>
             <div id="shoppingListContent" style="padding-bottom: 80px;"></div>
         </div>
         <div id="shopBar" class="shop-bar" style="display: none;"></div>
     </div>
+    </main>
+    <div id="a11yStatus" class="sr-only" role="status" aria-live="polite"></div>
 
     <!-- 레시피 모달 -->
     <div id="recipeModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-close" onclick="closeRecipeModal()">✕</div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-label="레시피" tabindex="-1">
+            <button type="button" class="tap modal-close" aria-label="닫기" onclick="closeRecipeModal()">✕</button>
             <div id="modalBody"></div>
         </div>
     </div>
 
     <!-- 안내 모달 (서비스 소개·개인정보·최근 본 레시피) -->
     <div id="infoModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-close" onclick="closeInfo()">✕</div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-label="안내" tabindex="-1">
+            <button type="button" class="tap modal-close" aria-label="닫기" onclick="closeInfo()">✕</button>
             <div id="infoBody"></div>
         </div>
     </div>
 
     <!-- 가족 등록 모달 -->
     <div id="familyModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-close" onclick="closeFamily()">✕</div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-label="가족 등록" tabindex="-1">
+            <button type="button" class="tap modal-close" aria-label="닫기" onclick="closeFamily()">✕</button>
             <div id="familyBody"></div>
         </div>
     </div>
 
     <!-- 데이터/로직 파일: 수정 후에는 ?v= 값을 바꿔야 캐시가 갱신돼요 -->
-       <script src="diet-data.js?v=20261216a"></script>
-<script src="recipes-data.js?v=20261216a"></script>
-<script src="substitute-logic.js?v=20261216a"></script>
+       <script src="diet-data.js?v=20261216b"></script>
+<script src="recipes-data.js?v=20261216b"></script>
+<script src="substitute-logic.js?v=20261216b"></script>
     <script>
 
 
@@ -1370,13 +1431,13 @@
             });
             
             if (avoidList.length === 0) {
-                document.getElementById('avoidFoodsList').innerHTML = '<div style="color: #999;">입력한 건강 정보가 없습니다</div>';
+                document.getElementById('avoidFoodsList').innerHTML = '<div style="color: #666;">입력한 건강 정보가 없습니다</div>';
                 document.getElementById('avoidFoodsCount').textContent = '';
                 return;
             }
             
             // 세로로 길어지지 않게 칩 형태로 줄바꿈해서 보여줘요 (접이식 패널 안에 들어가요)
-            const listHTML = avoidList.map(item => `<span style="display: inline-block; background: #FFEBEE; color: #c5192d; border-radius: 12px; padding: 3px 10px; margin: 2px 4px 2px 0; font-size: 12px; line-height: 1.5;">${item}</span>`).join('');
+            const listHTML = avoidList.map(item => `<span style="display: inline-block; background: #FFEBEE; color: #c5192d; border-radius: 12px; padding: 3px 10px; margin: 2px 4px 2px 0; font-size: 13px; line-height: 1.5;">${item}</span>`).join('');
             document.getElementById('avoidFoodsList').innerHTML = listHTML;
             document.getElementById('avoidFoodsCount').textContent = '(' + avoidList.length + '개)';
         }
@@ -1390,10 +1451,12 @@
                 content.style.display = 'block';
                 toggle.style.transform = 'rotate(180deg)';
                 if (label) label.textContent = '접기';
+                document.getElementById('avoidFoodsBtn').setAttribute('aria-expanded', 'true');
             } else {
                 content.style.display = 'none';
                 toggle.style.transform = 'rotate(0deg)';
                 if (label) label.textContent = '더보기';
+                document.getElementById('avoidFoodsBtn').setAttribute('aria-expanded', 'false');
             }
         }
 
@@ -1405,6 +1468,7 @@
             document.querySelectorAll('.bottom-nav-item').forEach(item => {
                 item.classList.toggle('active', item.dataset.page === pageName);
             });
+            markCurrentPage(pageName);
 
             const cartFab = document.getElementById('cartFab');
             if (cartFab) cartFab.style.display = pageName === 'shoppingList' ? 'none' : 'flex';
@@ -1425,6 +1489,106 @@
             if (pageName === 'shoppingList') {
                 renderShoppingList();
             }
+
+            // 화면이 바뀌면 맨 위에서 시작하고, 화면 읽기 프로그램이 새 화면 제목을 읽게 해요
+            window.scrollTo(0, 0);
+            focusPageTitle();
+        }
+
+        // ===== 접근성 도우미 =====
+        // 화면에는 안 보이고 화면 읽기 프로그램만 읽는 안내
+        let a11ySayTimer = null;
+        function a11ySay(text) {
+            const el = document.getElementById('a11yStatus');
+            if (!el) return;
+            clearTimeout(a11ySayTimer);
+            el.textContent = '';
+            a11ySayTimer = setTimeout(() => { el.textContent = text; }, 400);
+        }
+        const PAGE_TITLES = { home: '홈', recipeBook: '레시피북', search: '재료 점검', profile: '내 정보', shoppingList: '장바구니' };
+        function markCurrentPage(pageName) {
+            document.querySelectorAll('.nav-link, .bottom-nav-item').forEach(b => {
+                if (b.dataset.page === pageName) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+            });
+            document.title = (PAGE_TITLES[pageName] ? PAGE_TITLES[pageName] + ' - ' : '') + '먹고죽자!';
+        }
+        function focusPageTitle() {
+            const h = document.querySelector('.page.active h1');
+            if (h) h.focus({ preventScroll: true });
+        }
+
+        // 창(레시피·안내·가족·더보기·담기 확인)이 열리면: 뒤 화면은 잠그고, 창 안으로 이동하고, Esc로 닫고, 닫으면 원래 자리로 돌아가요
+        const DIALOGS = [
+            { id: 'morePanel', open: el => el.classList.contains('active'), close: () => toggleMoreMenu() },
+            { id: 'infoModal', open: el => el.classList.contains('active'), close: () => closeInfo() },
+            { id: 'recipeModal', open: el => el.classList.contains('active'), close: () => closeRecipeModal() },
+            { id: 'familyModal', open: el => el.classList.contains('active'), close: () => closeFamily() },
+            { id: 'cartAsk', open: el => el.style.display === 'flex', close: () => cartAskBack() }
+        ];
+        let dialogStack = [];   // [{ id, back }]
+        let lastUsed = null;    // 마지막으로 누르거나 고른 버튼
+        const isShown = el => !!(el && el.isConnected && el.getClientRects().length && !el.closest('[inert]'));
+        // 다시 그려져도 같은 버튼을 찾기 위한 이름표
+        const controlKey = el => el ? (el.dataset.fk || el.getAttribute('onclick') || el.getAttribute('onchange') || el.id || '') : '';
+        function remember(el) { return el ? { el, key: controlKey(el) } : null; }
+        function findAgain(mark) {
+            if (!mark) return null;
+            if (isShown(mark.el)) return mark.el;
+            if (!mark.key) return null;
+            return [...document.querySelectorAll('button, input, select, textarea, a')].find(e => controlKey(e) === mark.key && isShown(e)) || null;
+        }
+        function syncDialogs() {
+            const openIds = DIALOGS.filter(d => { const el = document.getElementById(d.id); return el && d.open(el); }).map(d => d.id);
+            const closed = dialogStack.filter(x => !openIds.includes(x.id));
+            const opened = openIds.filter(id => !dialogStack.some(x => x.id === id));
+            if (!closed.length && !opened.length) return;
+            dialogStack = dialogStack.filter(x => openIds.includes(x.id));
+            // 창에서 다른 창으로 넘어가면, 처음 창을 열었던 버튼을 이어받아요
+            opened.forEach(id => dialogStack.push({ id, back: closed.length ? closed[0].back : lastUsed }));
+            const top = dialogStack[dialogStack.length - 1];
+            const topEl = top && document.getElementById(top.id);
+            [...document.body.children].forEach(c => {
+                if (c.tagName === 'SCRIPT' || c.id === 'a11yStatus') return;
+                c.inert = !!top && c !== topEl && !(top.id === 'morePanel' && c.id === 'moreOverlay');
+            });
+            document.documentElement.style.overflow = top ? 'hidden' : '';
+            if (opened.length) {
+                const box = topEl.matches('[role="dialog"]') ? topEl : topEl.querySelector('[role="dialog"]');
+                const title = box.querySelector('.modal-title');
+                if (title) box.setAttribute('aria-label', title.textContent.trim());
+                box.scrollTop = 0;
+                box.focus({ preventScroll: true });
+            } else {
+                const back = findAgain(closed[0].back);
+                const now = document.activeElement;
+                if (back) back.focus({ preventScroll: true });
+                else if (!top && (!now || now === document.body || !isShown(now))) focusPageTitle();
+            }
+        }
+        function watchScreen() {
+            const track = e => {
+                const b = e.target.closest && e.target.closest('button, a, input, select, textarea');
+                if (b) { lastUsed = remember(b); return; }
+                // 카드의 빈 곳을 눌렀을 때는 그 카드의 제목 버튼을 기억해요
+                const card = e.type === 'click' && e.target.closest && e.target.closest('[onclick]');
+                const t = card && card.querySelector('[data-fk]');
+                if (t) lastUsed = remember(t);
+            };
+            document.addEventListener('click', track, true);
+            document.addEventListener('focusin', track, true);
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape' || e.isComposing || !dialogStack.length) return;
+                e.preventDefault();
+                DIALOGS.find(d => d.id === dialogStack[dialogStack.length - 1].id).close();
+            });
+            new MutationObserver(() => {
+                syncDialogs();
+                // 목록을 다시 그려서 고르던 버튼이 사라졌으면, 같은 버튼으로 돌려놔요
+                if (document.activeElement === document.body && lastUsed && !lastUsed.el.isConnected) {
+                    const same = findAgain(lastUsed);
+                    if (same) same.focus({ preventScroll: true });
+                }
+            }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
         }
 
         // 더보기 패널 토글
@@ -1534,12 +1698,12 @@
                 o.addEventListener('click', e => { if (e.target === o) cartAskBack(); });
                 document.body.appendChild(o);
             }
-            o.innerHTML = `<div style="position: relative; background: #fff; border-radius: 16px; width: 100%; max-width: 340px; padding: 28px 22px 22px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
-                <span onclick="cartAskBack()" aria-label="닫고 레시피 계속 보기" style="position: absolute; top: 10px; right: 14px; font-size: 22px; color: #999; cursor: pointer; padding: 4px; line-height: 1;">✕</span>
+            o.innerHTML = `<div role="dialog" aria-modal="true" aria-label="재료 ${n}개를 담았어요. 장바구니로 이동할까요?" tabindex="-1" style="position: relative; background: #fff; border-radius: 16px; width: 100%; max-width: 340px; padding: 28px 22px 22px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+                <button type="button" onclick="cartAskBack()" aria-label="닫고 레시피 계속 보기" class="tap icon-btn" style="position: absolute; top: 4px; right: 4px; font-size: 22px; color: #666;">✕</button>
                 <div style="font-size: 40px; margin-bottom: 8px;">🛒</div>
-                <div style="font-size: 14px; color: #5A8B4A; font-weight: 600; margin-bottom: 6px;">재료 ${n}개를 담았어요</div>
+                <div style="font-size: 14px; color: #3F6F33; font-weight: 600; margin-bottom: 6px;">재료 ${n}개를 담았어요</div>
                 <div style="font-size: 17px; font-weight: 700; color: #2B3E2F; margin-bottom: 20px;">장바구니로 이동하시겠습니까?</div>
-                <div onclick="cartAskGo()" style="background: #5A8B4A; color: #fff; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 10px; cursor: pointer;">장바구니로 이동</div>
+                <button type="button" class="tap tap-b" onclick="cartAskGo()" style="background: #4A7A3D; color: #fff; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 10px; cursor: pointer;">장바구니로 이동</button>
             </div>`;
             o.style.display = 'flex';
         }
@@ -1571,6 +1735,7 @@
             const badge = document.getElementById('cartFabBadge');
             if (!badge) return;
             const uniqueCount = new Set(getShoppingList().map(i => i.name)).size;
+            document.getElementById('cartFab').setAttribute('aria-label', uniqueCount > 0 ? '장바구니, 재료 ' + uniqueCount + '개' : '장바구니, 비어 있음');
             if (uniqueCount > 0) {
                 badge.textContent = uniqueCount;
                 badge.style.display = 'flex';
@@ -1721,7 +1886,7 @@
             const bar = document.getElementById('shopBar');
 
             if (list.length === 0) {
-                container.innerHTML = '<div style="text-align: center; padding: 60px 20px; color: #999;">담은 재료가 없어요.<br>레시피 상세에서 🛒 장바구니에 담기를 눌러보세요.</div>';
+                container.innerHTML = '<div style="text-align: center; padding: 60px 20px; color: #666;">담은 재료가 없어요.<br>레시피 상세에서 🛒 장바구니에 담기를 눌러보세요.</div>';
                 if (bar) bar.style.display = 'none';
                 return;
             }
@@ -1734,20 +1899,20 @@
             const allSel = mainAll.length > 0 && mainAll.every(shopIsSel);
             const toast = document.getElementById('shopToast');
             if (toast) toast.style.display = 'none';
-            const cbStyle = 'width: 20px; height: 20px; flex-shrink: 0; accent-color: #5A8B4A; cursor: pointer;';
-            const smallBtn = 'font-size: 12px; padding: 5px 9px; border-radius: 8px; border: 1px solid #D5D0C8; background: #fff; color: #444; cursor: pointer; white-space: nowrap;';
+            const cbStyle = 'width: 24px; height: 24px; flex-shrink: 0; accent-color: #4A7A3D; cursor: pointer;';
+            const smallBtn = 'font-size: 14px; min-height: 40px; padding: 5px 9px; border-radius: 8px; border: 1px solid #D5D0C8; background: #fff; color: #444; cursor: pointer; white-space: nowrap;';
 
             let html = `<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
-                <span style="font-size: 13px; color: #666;">어디서 살까요?</span>
-                <div style="display: flex; border: 1px solid #5A8B4A; border-radius: 10px; overflow: hidden;">
-                    ${Object.entries(SHOP_STORES).map(([k, s]) => `<div onclick="setShopStore('${k}')" style="padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; ${k === store ? 'background: #5A8B4A; color: #fff;' : 'background: #fff; color: #3B6D11;'}">${s.label}</div>`).join('')}
+                <span style="font-size: 14px; color: #666;">어디서 살까요?</span>
+                <div style="display: flex; border: 1px solid #4A7A3D; border-radius: 10px; overflow: hidden;">
+                    ${Object.entries(SHOP_STORES).map(([k, s]) => `<button type="button" class="tap" onclick="setShopStore('${k}')" aria-pressed="${k === store}" style="min-height: 40px; padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; ${k === store ? 'background: #4A7A3D; color: #fff;' : 'background: #fff; color: #3B6D11;'}">${s.label}</button>`).join('')}
                 </div>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 2px; border-top: 1px solid #EEE; border-bottom: 1px solid #EEE; margin-bottom: 12px;">
                 <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer;">
-                    <input type="checkbox" ${allSel ? 'checked' : ''} onchange="shopToggleAll()" style="${cbStyle}"> 전체 선택 <span style="color: #999;">${selCount}/${primRows.length}</span>
+                    <input type="checkbox" ${allSel ? 'checked' : ''} onchange="shopToggleAll()" style="${cbStyle}"> 전체 선택 <span style="color: #666;">${selCount}/${primRows.length}</span>
                 </label>
-                <span onclick="shopDeleteSelected()" style="font-size: 13px; color: #888; cursor: pointer;">선택 삭제</span>
+                <button type="button" class="tap" onclick="shopDeleteSelected()" style="min-height: 40px; padding: 0 4px; font-size: 14px; color: #666; cursor: pointer;">선택 삭제</button>
             </div>`;
 
             const recipeNames = [...new Set(list.map(i => i.recipe))];
@@ -1763,7 +1928,7 @@
                         <label style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #2B3E2F; cursor: pointer;">
                             <input type="checkbox" ${groupSel ? 'checked' : ''} onchange="shopToggleRecipe('${safeR}')" style="${cbStyle}"> ${r}
                         </label>
-                        <span onclick="${recipes[r] ? `showRecipeModal('${safeR}')` : ''}" style="font-size: 12px; color: #5A8B4A; cursor: pointer; white-space: nowrap;">레시피 보기 ›</span>
+                        <button type="button" class="tap" ${recipes[r] ? `onclick="showRecipeModal('${safeR}')"` : 'hidden'} aria-label="${r} 레시피 보기" style="min-height: 32px; font-size: 13px; color: #3F6F33; cursor: pointer; white-space: nowrap;">레시피 보기 ›</button>
                     </div>`;
                 const itemHtml = ({ it, i }) => {
                     const sel = shopIsSel(it);
@@ -1771,41 +1936,41 @@
                     // 다른 레시피에 같은 재료가 있으면: 처음 나온 곳에 합쳐서 한 번만, 나머지 레시피에는 안내 한 줄만
                     if (prim[clean] !== i) {
                         const pr = list[prim[clean]].recipe;
-                        return `<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px 10px 44px; border-top: 1px solid #F0EDE8; font-size: 12.5px; color: #9A968C; background: #FCFCFA;">
-                            <span>🔗</span><span><b style="color: #6B675E;">${clean}</b> — <b style="color: #5A8B4A;">${pr}</b>에 합쳐서 한 번만 담았어요</span></div>`;
+                        return `<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px 10px 44px; border-top: 1px solid #F0EDE8; font-size: 13px; color: #6B675E; background: #FCFCFA;">
+                            <span>🔗</span><span><b style="color: #6B675E;">${clean}</b> — <b style="color: #3F6F33;">${pr}</b>에 합쳐서 한 번만 담았어요</span></div>`;
                     }
                     const dups = list.filter(o => shopCleanName(o.name) === clean);
                     const merged = dups.length > 1;
                     // 양은 보여주지 않아요 (한 번에 사니까). 합친 재료는 어느 레시피에 쓰이는지만
                     const others = merged ? [[...new Set(dups.map(o => o.recipe))].join(' · ') + '에 같이 써요'] : [];
                     const badges = [];
-                    if (merged) badges.push(`<span style="font-size: 11px; font-weight: 600; background: #EAF1F8; color: #2B4A6B; padding: 2px 7px; border-radius: 6px;">🔗 ${dups.length}개 레시피</span>`);
-                    if (it.orig && it.orig !== it.name) badges.push(`<span style="font-size: 11px; font-weight: 600; background: #EAF3DE; color: #3B6D11; padding: 2px 7px; border-radius: 6px;">${it.orig} 대신</span>`);
-                    if (shopNeedsLabel(it.name)) badges.push(`<span style="font-size: 11px; font-weight: 600; background: #FFF4D6; color: #8A5A00; padding: 2px 7px; border-radius: 6px;">성분표 확인</span>`);
-                    if (it.found) badges.push(`<span style="font-size: 11px; background: #EEF2F7; color: #4A5B70; padding: 2px 7px; border-radius: 6px;">✓ 찾아봄</span>`);
-                    const altSelect = (it.alts && it.alts.length > 1) ? `<select onchange="shopChangeAlt(${i}, this.value)" style="font-size: 12px; padding: 4px 6px; border-radius: 8px; border: 1px solid #D5D0C8; width: 100%; max-width: 100%;">${it.alts.map(a => `<option value="${a.replace(/"/g, '&quot;')}" ${a === it.name ? 'selected' : ''}>${a === it.orig ? a + ' (원래 재료)' : shopCleanName(a)}</option>`).join('')}</select>` : '';
-                    return `<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid #F0EDE8; ${sel ? '' : 'background: #FAFAF8;'}">
-                        <input type="checkbox" ${sel ? 'checked' : ''} onchange="shopToggleItem(${i})" style="${cbStyle}">
-                        <div style="width: 44px; height: 44px; border-radius: 10px; background: #F5F3EE; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">${shopIcon(it.name)}</div>
+                    if (merged) badges.push(`<span style="font-size: 13px; font-weight: 600; background: #EAF1F8; color: #2B4A6B; padding: 2px 7px; border-radius: 6px; white-space: nowrap;">🔗 ${dups.length}개 레시피</span>`);
+                    if (it.orig && it.orig !== it.name) badges.push(`<span style="font-size: 13px; font-weight: 600; background: #EAF3DE; color: #3B6D11; padding: 2px 7px; border-radius: 6px; white-space: nowrap;">${it.orig} 대신</span>`);
+                    if (shopNeedsLabel(it.name)) badges.push(`<span style="font-size: 13px; font-weight: 600; background: #FFF4D6; color: #8A5A00; padding: 2px 7px; border-radius: 6px; white-space: nowrap;">성분표 확인</span>`);
+                    if (it.found) badges.push(`<span style="font-size: 13px; background: #EEF2F7; color: #4A5B70; padding: 2px 7px; border-radius: 6px; white-space: nowrap;">✓ 찾아봄</span>`);
+                    const altSelect = (it.alts && it.alts.length > 1) ? `<select onchange="shopChangeAlt(${i}, this.value)" aria-label="${clean} 대신 살 재료" style="font-size: 14px; padding: 8px 6px; border-radius: 8px; border: 1px solid #D5D0C8; width: 100%; max-width: 100%;">${it.alts.map(a => `<option value="${a.replace(/"/g, '&quot;')}" ${a === it.name ? 'selected' : ''}>${a === it.orig ? a + ' (원래 재료)' : shopCleanName(a)}</option>`).join('')}</select>` : '';
+                    return `<div style="display: flex; align-items: center; gap: 8px; padding: 12px 10px 12px 14px; border-top: 1px solid #F0EDE8; ${sel ? '' : 'background: #FAFAF8;'}">
+                        <input type="checkbox" ${sel ? 'checked' : ''} onchange="shopToggleItem(${i})" aria-label="${clean} 선택" style="${cbStyle}">
+                        <div aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #F5F3EE; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">${shopIcon(it.name)}</div>
                         <div style="flex: 1; min-width: 0;">
-                            <div style="font-size: 14px; font-weight: 600; color: ${sel ? '#2B3E2F' : '#999'};">${clean}</div>
+                            <div style="font-size: 14px; font-weight: 600; color: ${sel ? '#2B3E2F' : '#666'};">${clean}</div>
                             ${badges.length ? `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px;">${badges.join('')}</div>` : ''}
-                            ${others.length ? `<div style="font-size: 11px; color: #A8A49A; margin-top: 3px;">${others.join(' · ')}</div>` : ''}
+                            ${others.length ? `<div style="font-size: 13px; color: #6B675E; margin-top: 3px;">${others.join(' · ')}</div>` : ''}
                             ${altSelect ? `<div style="margin-top: 8px;">${altSelect}</div>` : ''}
                         </div>
-                        <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; align-self: center;">
-                            <span onclick="shopOpen(${i})" style="${smallBtn}">${storeLabel} ↗</span>
-                            <span onclick="shopDeleteItem(${i})" aria-label="삭제" style="font-size: 18px; color: #B7B3A8; cursor: pointer; padding: 4px 2px; line-height: 1;">✕</span>
+                        <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0; align-self: center;">
+                            <button type="button" class="tap" onclick="shopOpen(${i})" aria-label="${storeLabel} 에서 ${clean} 찾기, 새 창" style="${smallBtn}">${storeLabel} <span aria-hidden="true">↗</span></button>
+                            <button type="button" onclick="shopDeleteItem(${i})" aria-label="${clean} 삭제" class="tap icon-btn" style="font-size: 18px; color: #6B675E; margin: 0 -10px 0 0;">✕</button>
                         </div>
                     </div>`;
                 };
                 main.forEach(x => { html += itemHtml(x); });
                 if (pantry.length) {
                     const open = !!shopPantryOpen[r];
-                    html += `<div onclick="shopTogglePantry('${safeR}')" style="display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-top: 1px solid #F0EDE8; font-size: 13px; color: #777; background: #FAFAF8; cursor: pointer;">
+                    html += `<button type="button" class="tap tap-b" onclick="shopTogglePantry('${safeR}')" aria-expanded="${open}" style="min-height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-top: 1px solid #F0EDE8; font-size: 14px; color: #5F5F5F; background: #FAFAF8; cursor: pointer;">
                         <span>🏠 집에 있을 법한 재료 ${pantry.length}개 · ${pantry.map(x => shopCleanName(x.it.name)).join(', ')}</span>
                         <span style="white-space: nowrap;">${open ? '접기 ▲' : '펼치기 ▼'}</span>
-                    </div>`;
+                    </button>`;
                     if (open) pantry.forEach(x => { html += itemHtml(x); });
                 }
                 html += '</div>';
@@ -1817,10 +1982,10 @@
                 const done = selRows.filter(it => it.found).length;
                 const allDone = selRows.length > 0 && done === selRows.length;
                 bar.style.display = 'flex';
-                bar.innerHTML = `<div style="font-size: 13px; color: #666; white-space: nowrap;">선택 <b style="color: #2B3E2F;">${selRows.length}</b>개</div>
-                    <div onclick="shopFindNext()" style="flex: 1; text-align: center; background: ${selRows.length ? '#5A8B4A' : '#BFCBB5'}; color: #fff; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">
+                bar.innerHTML = `<div style="font-size: 14px; color: #666; white-space: nowrap;">선택 <b style="color: #2B3E2F;">${selRows.length}</b>개</div>
+                    <button type="button" class="tap tap-b" onclick="shopFindNext()" style="flex: 1; text-align: center; background: ${selRows.length ? '#4A7A3D' : '#DDE5D6'}; color: ${selRows.length ? '#fff' : '#33402C'}; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">
                         ${selRows.length === 0 ? '재료를 선택해 주세요' : allDone ? `✓ 다 찾았어요 · 처음부터 다시` : `${storeLabel}에서 하나씩 찾기 (${done + 1}/${selRows.length})`}
-                    </div>`;
+                    </button>`;
             }
         }
 
@@ -1836,6 +2001,7 @@
         function toggleFilterPanel() {
             const panel = document.getElementById('filterPanel');
             panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+            document.getElementById('filterToggleBtn').setAttribute('aria-expanded', panel.style.display !== 'none');
         }
 
         let difficultyFilter = [];
@@ -1847,10 +2013,11 @@
                 element.style.borderColor = '#E8E3DD';
             } else {
                 difficultyFilter.push(diff);
-                element.style.background = '#5A8B4A';
+                element.style.background = '#4A7A3D';
                 element.style.color = 'white';
-                element.style.borderColor = '#5A8B4A';
+                element.style.borderColor = '#4A7A3D';
             }
+            element.setAttribute('aria-pressed', difficultyFilter.includes(diff));
             updateFilterCountBadge();
             filterRecipeBook();
         }
@@ -1864,9 +2031,10 @@
         function updateSortPills() {
             document.querySelectorAll('.sort-pill').forEach(p => {
                 const on = p.dataset.sort === recipeSortMode;
-                p.style.background = on ? '#5A8B4A' : '#F5F3EE';
+                p.setAttribute('aria-pressed', on);
+                p.style.background = on ? '#4A7A3D' : '#F5F3EE';
                 p.style.color = on ? 'white' : '#666';
-                p.style.borderColor = on ? '#5A8B4A' : '#E8E3DD';
+                p.style.borderColor = on ? '#4A7A3D' : '#E8E3DD';
             });
         }
 
@@ -1886,10 +2054,8 @@
         let carouselCategory = 'all';
         function selectCarouselCategory(cat, element) {
             carouselCategory = cat;
-            document.querySelectorAll('.carousel-cat-tab').forEach(t => t.classList.remove('active'));
-            element.classList.add('active');
+            document.querySelectorAll('.carousel-cat-tab').forEach(t => { t.classList.toggle('active', t === element); t.setAttribute('aria-pressed', t === element); });
             renderCarousel();
-            resetCarouselAutoPlay();
         }
 
         function renderCarousel() {
@@ -1936,22 +2102,16 @@
                 <div class="carousel-card" onclick="showRecipeModal('${name}')">
                     <span class="carousel-tag">${r.category}</span>
                     ${allergyObjects.length > 0 ? recipeBadgeHTML(recipeSafetyInfo(r, allergyObjects, diseases)) : ''}
-                    <div class="carousel-title">${name}</div>
+                    <h3 class="carousel-title"><button type="button" class="tap" data-fk="car:${name}">${name}</button></h3>
                     <div class="carousel-desc">${r.description}</div>
                 </div>
             `).join('');
         }
 
-        // 캐러셀 자동 전환 (5초마다), 수동으로 "다른 추천 보기" 누르면 타이머 리셋
-        let carouselAutoTimer = null;
-        function startCarouselAutoPlay() {
-            if (carouselAutoTimer) clearInterval(carouselAutoTimer);
-            carouselAutoTimer = setInterval(() => {
-                renderCarousel();
-            }, 5000);
-        }
-        function resetCarouselAutoPlay() {
-            startCarouselAutoPlay();
+        // 추천은 저절로 바뀌지 않아요. "다른 추천 보기"를 눌렀을 때만 바뀌어요 (읽는 도중에 바뀌지 않게)
+        function nextCarousel() {
+            renderCarousel();
+            a11ySay('새 추천: ' + [...document.querySelectorAll('#carouselTrack .carousel-title')].map(e => e.textContent.trim()).join(', '));
         }
 
         // ===== 홈 화면 레시피 북 섹션 (간추린 미리보기, 즐겨찾기 탭은 우선 숨김) =====
@@ -1986,17 +2146,17 @@
                 );
 
                 const badge = allergyObjects.length > 0 ? recipeBadgeHTML(recipeSafetyInfo(recipe, allergyObjects, diseases)) : '';
-                const kcalText = recipe.calories ? ` · <span style="color: #5A8B4A; font-weight: 700;">약 ${recipe.calories}kcal</span>` : '';
+                const kcalText = recipe.calories ? ` · <span style="color: #3F6F33; font-weight: 700;">약 ${recipe.calories}kcal</span>` : '';
                 const metaText = recipe.category + (recipe.difficulty ? ' · ' + recipe.difficulty : '') + (recipe.cookTime ? ' · ⏱ ' + recipe.cookTime : '');
 
                 html += `<div class="recipe-card" onclick="showRecipeModal('${name}')">
                     <div class="recipe-card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                        <div class="recipe-card-title">${name}</div>
+                        <h3 class="recipe-card-title"><button type="button" class="tap" data-fk="home:${name}">${name}</button></h3>
                         ${badge}
                     </div>
                     <div class="recipe-card-body">
-                        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">${metaText}</div>
-                        <div style="font-size: 13px; color: #666;">
+                        <div style="font-size: 13px; color: #666; margin-bottom: 6px;">${metaText}</div>
+                        <div style="font-size: 14px; color: #666;">
                             ${recipe.description}${kcalText}
                         </div>
                         ${reduceTextHTML(recipeSafetyInfo(recipe, allergyObjects, diseases), diseases)}
@@ -2015,8 +2175,7 @@
         // 카테고리 선택
         function selectCategory(category, element) {
             selectedCategory = category;
-            document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
-            element.classList.add('active');
+            document.querySelectorAll('.category-tab').forEach(tab => { tab.classList.toggle('active', tab === element); tab.setAttribute('aria-pressed', tab === element); });
             filterRecipeBook();
         }
 
@@ -2106,18 +2265,18 @@
                 if (hideThis) hiddenCount++;
                 if (hideThis && !showHiddenRecipes) return;
                 const badge = allergyObjects.length > 0 ? recipeBadgeHTML(recipeSafetyInfo(recipe, allergyObjects, diseases)) : '';
-                const kcalText = recipe.calories ? ` · <span style="color: #5A8B4A; font-weight: 700;">약 ${recipe.calories}kcal</span>` : '';
+                const kcalText = recipe.calories ? ` · <span style="color: #3F6F33; font-weight: 700;">약 ${recipe.calories}kcal</span>` : '';
                 const starIcon = isFavorite(name) ? '⭐' : '☆';
                 const metaText = recipe.category + (recipe.difficulty ? ' · ' + recipe.difficulty : '') + (recipe.cookTime ? ' · ⏱ ' + recipe.cookTime : '');
 
                 const cardHtml = `<div class="recipe-card" onclick="showRecipeModal('${name}')">
                     <div class="recipe-card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                        <div class="recipe-card-title"><span class="fav-star" onclick="toggleFavorite('${name}', event)">${starIcon}</span> ${name}</div>
+                        <h3 class="recipe-card-title"><button type="button" class="tap fav-star" onclick="toggleFavorite('${name}', event)" aria-pressed="${isFavorite(name)}" aria-label="${name} 즐겨찾기">${starIcon}</button><button type="button" class="tap" data-fk="book:${name}">${name}</button></h3>
                         ${badge}
                     </div>
                     <div class="recipe-card-body">
-                        <div style="font-size: 12px; color: #999; margin-bottom: 6px;">${metaText}</div>
-                        <div style="font-size: 13px; color: #666;">
+                        <div style="font-size: 13px; color: #666; margin-bottom: 6px;">${metaText}</div>
+                        <div style="font-size: 14px; color: #666;">
                             ${recipe.description}${kcalText}
                         </div>
                         ${reduceTextHTML(infoOf[name], diseases)}
@@ -2142,6 +2301,10 @@
             }
 
             const emptyHtml = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">해당하는 레시피가 없습니다</div>';
+            if (document.getElementById('recipeBook').classList.contains('active') && document.activeElement && document.activeElement.closest('#recipeBook') && document.activeElement.tagName !== 'H1') {
+                const shownCount = (html.match(/class="recipe-card"/g) || []).length;
+                a11ySay('레시피 ' + shownCount + '개' + (hiddenCount && !showHiddenRecipes ? ', ' + hiddenCount + '개 숨김' : ''));
+            }
             recipeBookGrid.innerHTML = safetyFilterOn && allergyObjects.length === 0
                 ? noteHtml + (html || emptyHtml)
                 : (html || emptyHtml) + noteHtml + hiddenHtml;
@@ -2242,6 +2405,25 @@
         function changeServings(delta) {
             currentServings = Math.max(1, Math.min(10, currentServings + delta));
             showRecipeModal(currentModalRecipe, true);
+            a11ySay(currentServings + '인분 기준으로 바꿨어요');
+        }
+
+        // 재료 줄을 누르면 대체 재료·이유를 펼치거나 접어요
+        function toggleIngredient(altId, row) {
+            const box = document.getElementById(altId);
+            const open = box.style.display === 'none';
+            box.style.display = open ? 'block' : 'none';
+            const b = row.querySelector('.ing-open');
+            if (b) b.setAttribute('aria-expanded', open);
+        }
+        // 대체 재료 이름을 누르면 설명 하나만 펼쳐요
+        function toggleAltTip(altId, idx, btn) {
+            const tip = document.getElementById(altId + '_tip_' + idx);
+            const open = tip.style.display !== 'block';
+            [...document.getElementById(altId).children].forEach(el => { if (el.id && el.id.indexOf(altId + '_tip_') === 0) el.style.display = 'none'; });
+            btn.parentElement.querySelectorAll('[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+            tip.style.display = open ? 'block' : 'none';
+            btn.setAttribute('aria-expanded', open);
         }
 
         function toggleCartMode() {
@@ -2270,7 +2452,7 @@
             // 확인할 정보가 하나도 없으면 재료를 초록(안전)으로 칠하지 않아요
             const nothingToCheck = allergyObjects.length === 0 && diseases.length === 0;
             const verdictHtml = recipeVerdictHTML(recipe, allergyObjects, diseases);
-            html += `<div class="modal-title"${verdictHtml ? ' style="margin-bottom: 8px;"' : ''}>${recipeName}</div>`;
+            html += `<h2 class="modal-title"${verdictHtml ? ' style="margin-bottom: 8px;"' : ''}>${recipeName}</h2>`;
             html += verdictHtml;
             html += `<div class="fam-who-slot" data-slot="modal"></div>`;
             const youngAge = youngestAgeBand();
@@ -2279,21 +2461,21 @@
                 const metaParts = [];
                 if (recipe.difficulty) metaParts.push('난이도: ' + recipe.difficulty);
                 if (recipe.cookTime) metaParts.push('⏱ ' + recipe.cookTime);
-                html += `<div style="font-size: 12px; color: #666; margin-bottom: 4px;">${metaParts.join(' · ')}</div>`;
+                html += `<div style="font-size: 13px; color: #666; margin-bottom: 4px;">${metaParts.join(' · ')}</div>`;
             }
             if (recipe.calories) {
-                html += `<div style="font-size: 12px; color: #5A8B4A; font-weight: 700; margin-bottom: 12px;">약 ${recipe.calories}kcal (1인분 기준, 추정치)</div>`;
+                html += `<div style="font-size: 13px; color: #3F6F33; font-weight: 700; margin-bottom: 12px;">약 ${recipe.calories}kcal (1인분 기준, 추정치)</div>`;
             }
             if (nothingToCheck) {
                 const typed = getActiveHealthText().trim() !== '';
                 html += `<div class="setup-note"><span><strong>아직 확인 전이에요.</strong><br>${typed ? '등록한 항목은 아직 지원하지 않아요. 성분표를 직접 확인해 주세요.' : '알레르기를 등록하면 재료마다 알려 드려요.'}</span><button type="button" onclick="goRegisterHealth()">${typed ? '내 정보' : '등록하기'}</button></div>`;
             }
             html += `<div class="section-title" style="display: flex; align-items: center; justify-content: space-between;">
-                <span>재료</span>
-                <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #2B3E2F;">
-                    <span onclick="changeServings(-1)" style="width: 24px; height: 24px; border-radius: 50%; background: #F5F3EE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">－</span>
+                <h3>재료</h3>
+                <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2B3E2F;">
+                    <button type="button" onclick="changeServings(-1)" aria-label="인분 줄이기" class="tap icon-btn" style="width: 40px; height: 40px; background: #F5F3EE;">－</button>
                     <span>${currentServings}인분</span>
-                    <span onclick="changeServings(1)" style="width: 24px; height: 24px; border-radius: 50%; background: #F5F3EE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">＋</span>
+                    <button type="button" onclick="changeServings(1)" aria-label="인분 늘리기" class="tap icon-btn" style="width: 40px; height: 40px; background: #F5F3EE;">＋</button>
                 </span>
             </div>`;
             
@@ -2341,42 +2523,42 @@
                 if (cartModeOn) {
                     if (hasAllergy && alternativeFoods.length > 0 && !hardOnly) {
                         cartControlHtml = `
-                            <input type="checkbox" id="${cartRowId}_check" ${cartChecked} style="width: 18px; height: 18px;">
-                            <select id="${cartRowId}_select" style="font-size: 12px; padding: 2px 4px; border-radius: 6px; border: 1px solid #ccc;">
+                            <input type="checkbox" id="${cartRowId}_check" aria-label="${ing.name} 담기" ${cartChecked} style="width: 24px; height: 24px;">
+                            <select id="${cartRowId}_select" aria-label="${ing.name} 대신 살 재료" style="font-size: 14px; padding: 6px 6px; border-radius: 6px; border: 1px solid #ccc;">
                                 ${alternativeFoods.map((food, i) => `<option value="${food}" ${i === 0 ? 'selected' : ''}>${food}</option>`).join('')}
                                 <option value="${ing.name}">${ing.name} (원래 재료)</option>
                             </select>
                         `;
                     } else {
-                        cartControlHtml = `<input type="checkbox" id="${cartRowId}_check" ${cartChecked} style="width: 18px; height: 18px;">`;
+                        cartControlHtml = `<input type="checkbox" id="${cartRowId}_check" aria-label="${ing.name} 담기" ${cartChecked} style="width: 24px; height: 24px;">`;
                     }
                 }
 
                 const expandable = alternativeFoods.length > 0 || noSubMessage || noAlternative;
 
                 html += `<div class="ingredient-item ${className}" style="cursor: ${expandable ? 'pointer' : 'default'};padding-bottom: 0;">
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; ${expandable ? 'border-bottom: 1px solid #e0e0e0;' : ''}" onclick="${expandable && !cartModeOn ? `document.getElementById('${alternativeId}').style.display = document.getElementById('${alternativeId}').style.display === 'none' ? 'block' : 'none'` : ''}">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; ${expandable ? 'border-bottom: 1px solid #e0e0e0;' : ''}" ${expandable && !cartModeOn ? `onclick="toggleIngredient('${alternativeId}', this)"` : ''}>
                         <div style="display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap;">
                             ${cartControlHtml}
-                            <span>${warningMark}${ing.name} ${requiredText}</span>
-                            ${kind === 'disease' ? `<span style="font-size: 11px; font-weight: 700; color: #1F5FA8; background: #fff; border: 1.5px solid #3B7DD8; border-radius: 999px; padding: 2px 9px; white-space: nowrap;">줄이면 좋은 재료${diseaseNames ? ' · ' + diseaseNames : ''}</span>` : (expandable && !cartModeOn ? `<span style="color: #5A8B4A; font-weight: 600; font-size: 16px;">ℹ️</span>` : '')}
+                            ${expandable && !cartModeOn ? `<button type="button" class="tap ing-open" data-fk="ing:${ingIdx}" aria-expanded="false" aria-label="${ing.name} ${requiredText}${kind === 'allergy' ? ', 내 알레르기에 해당' : ''}, 자세히">${warningMark}${ing.name} ${requiredText}</button>` : `<span>${kind === 'allergy' ? '<span role="img" aria-label="내 알레르기에 해당">⚠️</span> ' : ''}${ing.name} ${requiredText}</span>`}
+                            ${kind === 'disease' ? `<span style="font-size: 13px; font-weight: 700; color: #1F5FA8; background: #fff; border: 1.5px solid #3B7DD8; border-radius: 999px; padding: 2px 9px; white-space: nowrap;">줄이면 좋은 재료${diseaseNames ? ' · ' + diseaseNames : ''}</span>` : (expandable && !cartModeOn ? `<span style="color: #3F6F33; font-weight: 600; font-size: 16px;">ℹ️</span>` : '')}
                         </div>
                        <div style="text-align: right;" data-base-amount="${ing.amount}">${scaledAmount}</div>
                     </div>
-                    ${maybeNotes.map(m => `<div style="font-size: 11px; color: #8a5a00; background: #FFF4DC; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">🔎 <strong>${m.allergen}</strong>: ${m.note}. 성분표를 확인하세요.</div>`).join('')}
-                    ${sodiumEst ? `<div style="font-size: 11px; color: #2B4A6B; background: #EAF1F8; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">🧂 <strong>고혈압</strong>: 1인분에 이 재료로만 나트륨 약 ${sodiumEst.mg.toLocaleString()}mg (추정, 국물·소스를 다 먹을 때) · 하루 기준 ${SODIUM_DAILY_REF_MG.toLocaleString()}mg의 약 ${sodiumEst.pct}%${sodiumEst.subs.map(x => `<br>↳ <strong>${x.name}</strong>로 같은 양을 바꾸면 약 ${x.mg.toLocaleString()}mg (추정)`).join('')}</div>` : ''}
-                    ${vagueNotes.map(v => `<div style="font-size: 11px; color: #2B4A6B; background: #EAF1F8; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">📏 <strong>${v.disease}</strong>: ${v.note}</div>`).join('')}
+                    ${maybeNotes.map(m => `<div style="font-size: 13px; color: #8a5a00; background: #FFF4DC; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">🔎 <strong>${m.allergen}</strong>: ${m.note}. 성분표를 확인하세요.</div>`).join('')}
+                    ${sodiumEst ? `<div style="font-size: 13px; color: #2B4A6B; background: #EAF1F8; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">🧂 <strong>고혈압</strong>: 1인분에 이 재료로만 나트륨 약 ${sodiumEst.mg.toLocaleString()}mg (추정, 국물·소스를 다 먹을 때) · 하루 기준 ${SODIUM_DAILY_REF_MG.toLocaleString()}mg의 약 ${sodiumEst.pct}%${sodiumEst.subs.map(x => `<br>↳ <strong>${x.name}</strong>로 같은 양을 바꾸면 약 ${x.mg.toLocaleString()}mg (추정)`).join('')}</div>` : ''}
+                    ${vagueNotes.map(v => `<div style="font-size: 13px; color: #2B4A6B; background: #EAF1F8; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">📏 <strong>${v.disease}</strong>: ${v.note}</div>`).join('')}
                     ${(hardOnly || (noSubMessage && ing.required)) && kind === 'allergy' ? `<div class="fam-note-stop">🚫 대체할 수 있는 재료가 없어요${ing.required ? '' : ' (선택 재료라 빼고 만들어도 돼요)'}</div>` : ''}
-                    ${hardOnly && kind === 'disease' ? `<div style="font-size: 11px; color: #2B4A6B; background: #EAF1F8; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">💡 대신할 재료가 마땅치 않아요. 양을 줄이거나 빼고 조리하세요.</div>` : ''}
+                    ${hardOnly && kind === 'disease' ? `<div style="font-size: 13px; color: #2B4A6B; background: #EAF1F8; border-radius: 6px; padding: 6px 8px; margin: 6px 0;">💡 대신할 재료가 마땅치 않아요. 양을 줄이거나 빼고 조리하세요.</div>` : ''}
                     ${cocoWarn ? `<div class="fam-note-kid fam-note-coco">⚠️ ${cocoWarn}</div>` : ''}
                     ${ageNote.html}
                     ${expandable && !cartModeOn ? `
-                        <div id="${alternativeId}" style="display: none; padding: 12px 0; background: #EAF3DE; border-left: 3px solid #5A8B4A; padding-left: 12px; margin-top: 8px; border-radius: 4px;">
+                        <div id="${alternativeId}" style="display: none; padding: 12px 0; background: #EAF3DE; border-left: 3px solid #4A7A3D; padding-left: 12px; margin-top: 8px; border-radius: 4px;">
                             ${ageNote.panel}
-                            ${allergyReason ? (kind === 'disease' ? `<div style="font-size: 11px; color: #2B4A6B; margin-bottom: 8px;">💡 <strong>왜 줄이면 좋나요?</strong> ${allergyReason}</div>` : `<div style="font-size: 11px; color: #DC3545; margin-bottom: 8px;">⚠️ <strong>왜 피해야 하나요?</strong> ${allergyReason}</div>`) : ''}
-                            ${alsoDisease.length ? `<div style="font-size: 11px; color: #1F5FA8; margin-bottom: 8px;">💡 ${alsoDisease.join('·')} 기준으로도 줄이면 좋은 재료예요.</div>` : ''}
+                            ${allergyReason ? (kind === 'disease' ? `<div style="font-size: 13px; color: #2B4A6B; margin-bottom: 8px;">💡 <strong>왜 줄이면 좋나요?</strong> ${allergyReason}</div>` : `<div style="font-size: 13px; color: #B3202F; margin-bottom: 8px;">⚠️ <strong>왜 피해야 하나요?</strong> ${allergyReason}</div>`) : ''}
+                            ${alsoDisease.length ? `<div style="font-size: 13px; color: #1F5FA8; margin-bottom: 8px;">💡 ${alsoDisease.join('·')} 기준으로도 줄이면 좋은 재료예요.</div>` : ''}
                             ${noSubMessage ? `
-                                <div style="font-size: 12px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px;">
+                                <div style="font-size: 13px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px;">
                                     ${typeof ing.noSubstituteHere === 'string'
                                         ? `🙅 ${ing.noSubstituteHere}`
                                         : ing.required
@@ -2384,27 +2566,27 @@
                                         : `✂️ <strong>${ing.name}</strong>은(는) 선택 재료예요. 대체할 필요 없이 그냥 빼고 만들어도 괜찮아요.`}
                                                                 </div>
                             ` : hardOnly ? `
-                                <div style="font-size: 12px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px;">
+                                <div style="font-size: 13px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px;">
                                     🙅 ${[...new Set(alternativeFoods.map(f => getSubstituteInfo(f) || '').filter(Boolean))].slice(0, 1).join(' ') || `<strong>${ing.name}</strong>을(를) 대신할 재료가 마땅치 않아요.`}
                                     ${ing.required ? '' : '<div style="margin-top: 4px;">✂️ 선택 재료예요. 빼고 만들어도 괜찮아요.</div>'}
                                 </div>
                             ` : noAlternative ? `
-                                <div style="font-size: 12px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px;">
+                                <div style="font-size: 13px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px;">
                                     🙅 고르신 제약을 모두 지키면서 <strong>${ing.name}</strong>을(를) 대신할 수 있는 대체품이 없어요.
                                     ${ing.required ? '다른 메뉴를 골라보시는 걸 추천해요.' : '선택 재료라면 빼고 만들어 보세요.'}
-                                    <div style="font-size: 11px; color: #888; margin-top: 4px;">다른 제약과 겹쳐서 뺀 대체품: ${excludedFoods.map(e => `${e.food} (${e.by}와 겹침)`).join(', ')}</div>
+                                    <div style="font-size: 13px; color: #666; margin-top: 4px;">다른 제약과 겹쳐서 뺀 대체품: ${excludedFoods.map(e => `${e.food} (${e.by}와 겹침)`).join(', ')}</div>
                                 </div>
                             ` : `
-                            <div style="font-size: 12px; font-weight: 600; color: #3B6D11; margin-bottom: 8px;">✅ 대체 음식 (클릭하면 팁이 보여요):</div>
+                            <div style="font-size: 13px; font-weight: 600; color: #3B6D11; margin-bottom: 8px;">✅ 대체 음식 (클릭하면 팁이 보여요):</div>
                             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
-                                ${alternativeFoods.map((food, foodIdx) => `<span onclick="event.stopPropagation(); const wasOpen = document.getElementById('${alternativeId}_tip_${foodIdx}').style.display === 'block'; document.querySelectorAll('[id^=&quot;${alternativeId}_tip_&quot;]').forEach(el => el.style.display = 'none'); document.getElementById('${alternativeId}_tip_${foodIdx}').style.display = wasOpen ? 'none' : 'block';" style="background: white; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #3B6D11; border: 1px solid #5A8B4A; cursor: pointer;">${food}</span>`).join('')}
+                                ${alternativeFoods.map((food, foodIdx) => `<button type="button" class="tap" onclick="event.stopPropagation(); toggleAltTip('${alternativeId}', ${foodIdx}, this)" aria-expanded="false" style="background: white; padding: 4px 8px; border-radius: 4px; font-size: 14px; min-height: 36px; color: #3B6D11; border: 1px solid #4A7A3D; cursor: pointer;">${food}</button>`).join('')}
                             </div>
                             ${alternativeFoods.map((food, foodIdx) => `
-                                <div id="${alternativeId}_tip_${foodIdx}" style="display: none; font-size: 11px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px; margin-bottom: 6px;">
+                                <div id="${alternativeId}_tip_${foodIdx}" style="display: none; font-size: 13px; color: #2B3E2F; background: white; padding: 8px; border-radius: 4px; margin-bottom: 6px;">
                                     💡 <strong>${food}</strong>: ${getSubstituteInfo(food) || allergyTip}${labelCheckNote(food)}
                                 </div>
                                                         `).join('')}${excludedFoods.length ? `
-                            <div style="font-size: 11px; color: #888;">다른 제약과 겹쳐서 뺀 대체품: ${excludedFoods.map(e => `${e.food} (${e.by}와 겹침)`).join(', ')}</div>` : ''}
+                            <div style="font-size: 13px; color: #666;">다른 제약과 겹쳐서 뺀 대체품: ${excludedFoods.map(e => `${e.food} (${e.by}와 겹침)`).join(', ')}</div>` : ''}
                             `}
                         </div>
                     ` : ''}
@@ -2413,41 +2595,41 @@
 
             if (cartModeOn) {
                 const safeName = recipeName.replace(/'/g, "\\'");
-                const unsafeNote = cartUnsafeNames.length ? `<div style="font-size: 11.5px; color: #a1232f; margin-top: 6px;">⚠️ 대체할 수 없는 알레르기 재료(${cartUnsafeNames.join(', ')})는 전체 담기에서 빠져요.</div>` : '';
+                const unsafeNote = cartUnsafeNames.length ? `<div style="font-size: 13px; color: #a1232f; margin-top: 6px;">⚠️ 대체할 수 없는 알레르기 재료(${cartUnsafeNames.join(', ')})는 전체 담기에서 빠져요.</div>` : '';
                 const top = `<div style="background: #F7F9F3; border: 1px solid #C9DDB8; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-                        <span style="font-size: 13px; color: #3B6D11; font-weight: 600;">담을 재료를 골라 주세요</span>
-                        <span onclick="confirmAddToCart('${safeName}', true)" style="font-size: 13px; font-weight: 700; color: #fff; background: #5A8B4A; padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;">전체 담기</span>
+                        <span style="font-size: 14px; color: #3B6D11; font-weight: 600;">담을 재료를 골라 주세요</span>
+                        <button type="button" class="tap" onclick="confirmAddToCart('${safeName}', true)" style="font-size: 14px; font-weight: 700; color: #fff; background: #4A7A3D; padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;">전체 담기</button>
                     </div>${unsafeNote}</div>`;
                 html = html.slice(0, cartTopAt) + top + html.slice(cartTopAt);
                 html += `<div style="display: flex; gap: 8px; margin-top: 12px;">
-                    <div onclick="confirmAddToCart('${safeName}', true)" style="flex: 1; background: #fff; color: #3B6D11; border: 1.5px solid #5A8B4A; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">전체 담기</div>
-                    <div onclick="confirmAddToCart('${safeName}')" style="flex: 1.4; background: #5A8B4A; color: white; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">선택한 재료 담기 (<span id="cartSelCount">0</span>)</div>
+                    <button type="button" class="tap tap-b" onclick="confirmAddToCart('${safeName}', true)" style="flex: 1; background: #fff; color: #3B6D11; border: 1.5px solid #4A7A3D; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">전체 담기</button>
+                    <button type="button" class="tap tap-b" onclick="confirmAddToCart('${safeName}')" style="flex: 1.4; background: #4A7A3D; color: white; text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 10px; cursor: pointer;">선택한 재료 담기 (<span id="cartSelCount">0</span>)</button>
                 </div>
-                <div onclick="toggleCartMode()" style="text-align: center; font-size: 13px; color: #888; margin-top: 10px; cursor: pointer;">담기 취소</div>`;
+                <button type="button" class="tap tap-b" onclick="toggleCartMode()" style="min-height: 44px; text-align: center; font-size: 14px; color: #666; margin-top: 10px; cursor: pointer;">담기 취소</button>`;
             }
             html += cartModeOn
                 ? ''
-                : `<div style="margin-top: 12px; background: #F5F3EE; color: #3B6D11; border: 1px solid #8FB878; text-align: center; font-weight: 600; font-size: 13px; padding: 10px; border-radius: 10px; cursor: pointer;" onclick="toggleCartMode()">🛒 장바구니에 담기</div>`;
+                : `<button type="button" class="tap tap-b" style="margin-top: 12px; background: #F5F3EE; color: #3B6D11; border: 1px solid #8FB878; text-align: center; font-weight: 600; font-size: 14px; padding: 10px; border-radius: 10px; cursor: pointer;" onclick="toggleCartMode()">🛒 장바구니에 담기</button>`;
 
             if (sodiumShown) {
-                html += `<div style="font-size: 10.5px; color: #8a8a8a; margin-top: 8px; line-height: 1.5;">🧂 나트륨은 식약처 식품영양성분DB 제품들의 중앙값과 1큰술=15ml 등 일반 계량을 바탕으로 한 추정치예요. 제품마다 다르고, 국물이나 소스를 남기면 실제 섭취량은 줄어요. 하루 기준 2,300mg은 2020 한국인 영양소 섭취기준이에요(미국 2025 고혈압 지침도 하루 2,300mg 이하를 권해요).</div>`;
+                html += `<div style="font-size: 13px; color: #666; margin-top: 8px; line-height: 1.5;">🧂 나트륨은 식약처 식품영양성분DB 제품들의 중앙값과 1큰술=15ml 등 일반 계량을 바탕으로 한 추정치예요. 제품마다 다르고, 국물이나 소스를 남기면 실제 섭취량은 줄어요. 하루 기준 2,300mg은 2020 한국인 영양소 섭취기준이에요(미국 2025 고혈압 지침도 하루 2,300mg 이하를 권해요).</div>`;
             }
-            html += `<div class="section-title" style="margin-top: 16px;">조리 단계</div>`;
+            html += `<h3 class="section-title" style="margin-top: 16px;">조리 단계</h3>`;
             recipe.steps.forEach(step => {
                 html += `<div class="step-item"><strong>${step.step}단계:</strong> ${step.instruction}</div>`;
             });
 
             if (recipe.source) {
-                html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; font-size: 11px; color: #999;">
-                    출처: <a href="${recipe.source}" target="_blank" rel="noopener noreferrer" style="color: #5A8B4A; text-decoration: underline;">${recipe.source}</a>
+                html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; font-size: 13px; color: #666;">
+                    출처: <a href="${recipe.source}" target="_blank" rel="noopener noreferrer" class="src-link" style="color: #3F6F33; text-decoration: underline;">${recipe.source}</a>
                 </div>`;
             } else if (recipe.teamSubmitted) {
-                html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; font-size: 11px; color: #999;">
+                html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; font-size: 13px; color: #666;">
                     출처: 팀원 제출 레시피
                 </div>`;
             } else {
-                html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; font-size: 11px; color: #999;">
+                html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee; font-size: 13px; color: #666;">
                     출처: 일반적으로 널리 알려진 조리법을 바탕으로 구성
                 </div>`;
             }
@@ -2467,7 +2649,7 @@
         function healthWarningsHTML(obj) {
             const st = { stop: 'color: #a1232f; background: #FDECEC; font-weight: 600;', label: 'color: #8a5a00; background: #FFF4DC;', info: 'color: #2B4A6B; background: #EAF1F8;' };
             const ic = { stop: '⚠️', label: '🏷️', info: '💡' };
-            return (obj.warnings || []).map(w => `<div style="font-size: 12px; ${st[w.type] || st.info} border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; line-height: 1.5;">${ic[w.type] || '💡'} ${w.text}</div>`).join('');
+            return (obj.warnings || []).map(w => `<div style="font-size: 13px; ${st[w.type] || st.info} border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; line-height: 1.5;">${ic[w.type] || '💡'} ${w.text}</div>`).join('');
         }
 
         function renderNameCards(ingredientInput) {
@@ -2481,27 +2663,27 @@
                     foundAlternative = true;
                     html += `
                         <div style="background: #e8f5e9; border: 1px solid #4caf50; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
-                            <div style="font-weight: 600; color: #2e7d32; font-size: 14px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #1F6B2A; font-size: 14px; margin-bottom: 12px;">
                                 🚨 피해야할 음식: ${allergyObj.name}
                             </div>
                             <div style="margin-bottom: 12px;">
-                                <div style="font-size: 12px; color: #555; font-weight: 500; margin-bottom: 6px;">❌ 피해야할 음식:</div>
+                                <div style="font-size: 13px; color: #555; font-weight: 500; margin-bottom: 6px;">❌ 피해야할 음식:</div>
                                 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                                    ${allergyObj.avoidFoods.map(food => `<span style="background: #ffebee; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #c62828;">${food}</span>`).join('')}
+                                    ${allergyObj.avoidFoods.map(food => `<span style="background: #ffebee; padding: 4px 8px; border-radius: 4px; font-size: 13px; color: #c62828;">${food}</span>`).join('')}
                                 </div>
                             </div>
                             <div style="margin-bottom: 12px;">
-                                <div style="font-size: 12px; color: #555; font-weight: 500; margin-bottom: 6px;">✅ 먹어도 되는 음식 (예시, 대체품 아님):</div>
+                                <div style="font-size: 13px; color: #555; font-weight: 500; margin-bottom: 6px;">✅ 먹어도 되는 음식 (예시, 대체품 아님):</div>
                                 <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                                    ${allergyObj.safeFoods.map(food => `<span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #2e7d32; border: 1px solid #4caf50;">${food}</span>`).join('')}
+                                    ${allergyObj.safeFoods.map(food => `<span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; font-size: 13px; color: #1F6B2A; border: 1px solid #4caf50;">${food}</span>`).join('')}
                                 </div>
                             </div>
                             ${healthWarningsHTML(allergyObj)}
-                            <div style="font-size: 11px; color: #666; background: #f5f5f5; padding: 8px; border-radius: 4px;">
+                            <div style="font-size: 13px; color: #666; background: #f5f5f5; padding: 8px; border-radius: 4px;">
                                 💡 ${allergyObj.tips}
                             </div>
-                            ${allergyObj.labelSource ? `<div style="font-size: 10px; color: #888; margin-top: 6px;">라벨 표시 근거: <a href="${allergyObj.labelSource}" target="_blank" rel="noopener noreferrer" style="color: #90a4ae;">식품 알레르기 표시기준(별표 2)</a> · ${allergyObj.labelNote}</div>` : ''}
-                            ${allergyObj.source ? `<div style="font-size: 10px; color: #aaa; margin-top: 6px;">출처: <a href="${allergyObj.source}" target="_blank" rel="noopener noreferrer" style="color: #90a4ae;">${allergyObj.source}</a></div>` : ''}
+                            ${allergyObj.labelSource ? `<div style="font-size: 13px; color: #666; margin-top: 6px;">라벨 표시 근거: <a href="${allergyObj.labelSource}" target="_blank" rel="noopener noreferrer" class="src-link" style="color: #455A64;">식품 알레르기 표시기준(별표 2)</a> · ${allergyObj.labelNote}</div>` : ''}
+                            ${allergyObj.source ? `<div style="font-size: 13px; color: #666; margin-top: 6px;">출처: <a href="${allergyObj.source}" target="_blank" rel="noopener noreferrer" class="src-link" style="color: #455A64;">${allergyObj.source}</a></div>` : ''}
                         </div>
                     `;
                     break;
@@ -2518,31 +2700,31 @@
                     
                     html += `
                         <div style="background: #fff3e0; border: 1px solid #ff9800; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
-                            <div style="font-weight: 600; color: #e65100; font-size: 14px; margin-bottom: 12px;">
+                            <div style="font-weight: 600; color: #A33A00; font-size: 14px; margin-bottom: 12px;">
                                 ⚠️ 질환 관리: ${diseaseObj.name}
                             </div>
                             ${avoidIngs.length > 0 ? `
                                 <div style="margin-bottom: 12px;">
-                                    <div style="font-size: 12px; color: #555; font-weight: 500; margin-bottom: 6px;">❌ 피해야할 음식:</div>
+                                    <div style="font-size: 13px; color: #555; font-weight: 500; margin-bottom: 6px;">❌ 피해야할 음식:</div>
                                     <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                                        ${avoidIngs.map(ing => `<span style="background: #ffccbc; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #d84315;">${ing}</span>`).join('')}
+                                        ${avoidIngs.map(ing => `<span style="background: #ffccbc; padding: 4px 8px; border-radius: 4px; font-size: 13px; color: #8F2A0A;">${ing}</span>`).join('')}
                                     </div>
                                 </div>
                             ` : ''}
                             ${safeIngs.length > 0 ? `
                                 <div style="margin-bottom: 12px;">
-                                    <div style="font-size: 12px; color: #555; font-weight: 500; margin-bottom: 6px;">✅ 안전한 음식:</div>
+                                    <div style="font-size: 13px; color: #555; font-weight: 500; margin-bottom: 6px;">✅ 안전한 음식:</div>
                                     <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                                        ${safeIngs.map(ing => `<span style="background: #ffe0b2; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #e65100; border: 1px solid #ff9800;">${ing}</span>`).join('')}
+                                        ${safeIngs.map(ing => `<span style="background: #ffe0b2; padding: 4px 8px; border-radius: 4px; font-size: 13px; color: #A33A00; border: 1px solid #ff9800;">${ing}</span>`).join('')}
                                     </div>
                                 </div>
                             ` : ''}
                             ${healthWarningsHTML(diseaseObj)}
-                            <div style="font-size: 11px; color: #666; background: #f5f5f5; padding: 8px; border-radius: 4px;">
+                            <div style="font-size: 13px; color: #666; background: #f5f5f5; padding: 8px; border-radius: 4px;">
                                 💡 ${diseaseObj.tips || '의료진과 상담하세요.'}
                             </div>
                             ${diseaseEvidenceHTML(diseaseObj)}
-                            ${diseaseObj.source ? `<div style="font-size: 10px; color: #aaa; margin-top: 6px;">출처: <a href="${diseaseObj.source}" target="_blank" rel="noopener noreferrer" style="color: #90a4ae;">${diseaseObj.source}</a></div>` : ''}
+                            ${diseaseObj.source ? `<div style="font-size: 13px; color: #666; margin-top: 6px;">출처: <a href="${diseaseObj.source}" target="_blank" rel="noopener noreferrer" class="src-link" style="color: #455A64;">${diseaseObj.source}</a></div>` : ''}
                         </div>
                     `;
                     break;
@@ -2558,19 +2740,19 @@
             const list = obj && obj.evidence;
             if (!list || !list.length) return '';
             const esc = escapeHealthText;
-            const col = { '지침': ['#E3F2FD', '#1565C0'], '논문': ['#EDE7F6', '#5E35B1'], '참고': ['#F5F5F5', '#757575'] };
+            const col = { '지침': ['#E3F2FD', '#1565C0'], '논문': ['#EDE7F6', '#5E35B1'], '참고': ['#F5F5F5', '#5F5F5F'] };
             const rows = list.map(e => {
                 const c = col[e.level] || col['참고'];
-                const cite = e.url && /^https?:\/\//.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="color: #607d8b;">${esc(e.cite)}</a>` : esc(e.cite);
-                return `<div style="padding: 8px 0; border-top: 1px solid #eee; font-size: 11px; line-height: 1.5; color: #444;">
+                const cite = e.url && /^https?:\/\//.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" class="src-link" style="color: #455A64;">${esc(e.cite)}</a>` : esc(e.cite);
+                return `<div style="padding: 8px 0; border-top: 1px solid #eee; font-size: 13px; line-height: 1.5; color: #444;">
                     <span style="background: ${c[0]}; color: ${c[1]}; font-weight: 600; padding: 1px 7px; border-radius: 10px; margin-right: 4px;">${esc(e.level)}</span>${esc(e.claim)}
-                    ${e.foods && e.foods.length ? `<div style="color: #888; margin-top: 2px;">관련 식품: ${e.foods.map(esc).join(', ')}</div>` : ''}
-                    <div style="color: #999; margin-top: 2px;">${cite}</div>
+                    ${e.foods && e.foods.length ? `<div style="color: #666; margin-top: 2px;">관련 식품: ${e.foods.map(esc).join(', ')}</div>` : ''}
+                    <div style="color: #666; margin-top: 2px;">${cite}</div>
                 </div>`;
             }).join('');
             return `<details style="margin-top: 8px;">
-                <summary style="cursor: pointer; font-size: 12px; font-weight: 600; color: #455a64;">📚 근거 보기 (${list.length})</summary>
-                <div style="font-size: 10px; color: #999; margin: 6px 0;">식품 목록은 지침의 원칙을 적용한 예시예요. '참고'는 지침이 식품명을 직접 지정하지 않은 항목이에요.</div>
+                <summary style="cursor: pointer; font-size: 13px; font-weight: 600; color: #455a64;">📚 근거 보기 (${list.length})</summary>
+                <div style="font-size: 13px; color: #666; margin: 6px 0;">식품 목록은 지침의 원칙을 적용한 예시예요. '참고'는 지침이 식품명을 직접 지정하지 않은 항목이에요.</div>
                 ${rows}
             </details>`;
         }
@@ -2598,12 +2780,20 @@
             return q.length >= 2 ? (n.includes(q) || isIngredientMatch(n, q)) : isIngredientMatch(n, q);
         }
 
+        function showMoreRelated(id, btn) {
+            const box = document.getElementById(id);
+            box.style.display = 'block';
+            btn.style.display = 'none';
+            const first = box.querySelector('button');
+            if (first) first.focus({ preventScroll: true });
+        }
+
         let relatedListSeq = 0;
         function relatedRecipeListHTML(names, avoidSources, allergyObjects) {
             const row = name => {
                 const r = recipes[name];
-                return `<div onclick="showRecipeModal('${name}')" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid #E8E3DD; border-radius: 10px; margin-bottom: 6px; cursor: pointer; font-size: 13px;">
-                    <div><div style="font-weight: 600; color: #2B3E2F;">${name}</div><div style="font-size: 11px; color: #999;">${r.category}${r.cookTime ? ' · ⏱ ' + r.cookTime : ''}</div></div>
+                return `<div onclick="showRecipeModal('${name}')" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid #E8E3DD; border-radius: 10px; margin-bottom: 6px; cursor: pointer; font-size: 14px;">
+                    <div><button type="button" class="tap" data-fk="rel:${name}" style="font-weight: 600; color: #2B3E2F; min-height: 28px;">${name}</button><div style="font-size: 13px; color: #666;">${r.category}${r.cookTime ? ' · ⏱ ' + r.cookTime : ''}</div></div>
                     ${allergyObjects.length ? recipeBadgeHTML(recipeSafetyInfo(r, allergyObjects, [])) : ''}
                 </div>`;
             };
@@ -2612,7 +2802,7 @@
             if (rest.length) {
                 const id = 'relList' + (++relatedListSeq);
                 html += `<div id="${id}" style="display: none;">${rest.map(row).join('')}</div>
-                    <div onclick="document.getElementById('${id}').style.display = 'block'; this.style.display = 'none';" style="text-align: center; font-size: 12px; font-weight: 600; color: #5A8B4A; padding: 8px; cursor: pointer;">더 보기 (${rest.length}개) ▼</div>`;
+                    <button type="button" class="tap tap-b" onclick="showMoreRelated('${id}', this)" style="text-align: center; font-size: 13px; font-weight: 600; color: #3F6F33; padding: 8px; cursor: pointer;">더 보기 (${rest.length}개) ▼</button>`;
             }
             return html;
         }
@@ -2648,27 +2838,27 @@
             const allConds = [...allAllergies, ...allDiseases];
             const TONE = {
                 danger: ['#FFEBEE', '#dc3545', '#c5192d'], maybe: ['#FFF4DC', '#e0b04a', '#8a5a00'],
-                safe: ['#E8F5E9', '#4caf50', '#2e7d32'], reduce: ['#EAF3DE', '#3B7DD8', '#1F5FA8'], info: ['#FFF3E0', '#ff9800', '#e65100'], none: ['#f5f5f5', '#cccccc', '#666666']
+                safe: ['#E8F5E9', '#4caf50', '#1F6B2A'], reduce: ['#EAF3DE', '#3B7DD8', '#1F5FA8'], info: ['#FFF3E0', '#ff9800', '#A33A00'], none: ['#f5f5f5', '#cccccc', '#666666']
             };
             const altHTML = res => {
                 let h = '';
                 if (res.noAlternative) {
-                    h += '<div style="margin-top: 8px; font-size: 12px;">🙅 고르신 제약을 모두 지키면서 대신할 수 있는 대체품이 없어요. 다른 재료나 메뉴를 골라보세요.</div>';
+                    h += '<div style="margin-top: 8px; font-size: 13px;">🙅 고르신 제약을 모두 지키면서 대신할 수 있는 대체품이 없어요. 다른 재료나 메뉴를 골라보세요.</div>';
                 } else if (res.hardOnly) {
-                    h += '<div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: #a1232f;">🚫 대체할 수 있는 재료가 없어요</div>' +
-                        res.alternativeFoods.map(f => `<div style="margin-top: 4px; font-size: 11px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">🙅 ${esc(getSubstituteInfo(f) || '')}</div>`).join('');
+                    h += '<div style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #a1232f;">🚫 대체할 수 있는 재료가 없어요</div>' +
+                        res.alternativeFoods.map(f => `<div style="margin-top: 4px; font-size: 13px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">🙅 ${esc(getSubstituteInfo(f) || '')}</div>`).join('');
                 } else if (res.alternativeFoods.length) {
-                    h += '<div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: #3B6D11;">✅ 대체 음식</div>' +
-                        res.alternativeFoods.map(f => `<div style="margin-top: 4px; font-size: 11px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">💡 <strong>${esc(f)}</strong>: ${esc((getSubstituteInfo(f) || res.allergyTip || '') + labelCheckNote(f))}</div>`).join('');
+                    h += '<div style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #3B6D11;">✅ 대체 음식</div>' +
+                        res.alternativeFoods.map(f => `<div style="margin-top: 4px; font-size: 13px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">💡 <strong>${esc(f)}</strong>: ${esc((getSubstituteInfo(f) || res.allergyTip || '') + labelCheckNote(f))}</div>`).join('');
                 }
                 if (res.excludedFoods.length) {
-                    h += `<div style="margin-top: 4px; font-size: 11px; color: #888;">다른 제약과 겹쳐서 뺀 대체품: ${res.excludedFoods.map(e => esc(e.food) + ' (' + esc(e.by) + '와 겹침)').join(', ')}</div>`;
+                    h += `<div style="margin-top: 4px; font-size: 13px; color: #666;">다른 제약과 겹쳐서 뺀 대체품: ${res.excludedFoods.map(e => esc(e.food) + ' (' + esc(e.by) + '와 겹침)').join(', ')}</div>`;
                 }
                 return h;
             };
-            const maybeHTML = list => list.map(m => `<div style="margin-top: 6px; font-size: 11px; color: #8a5a00; background: #FFF4DC; border-radius: 6px; padding: 6px 8px;">🔎 <strong>${esc(m.allergen)}</strong>: ${esc(m.note)}. 성분표를 확인하세요.</div>`).join('');
+            const maybeHTML = list => list.map(m => `<div style="margin-top: 6px; font-size: 13px; color: #8a5a00; background: #FFF4DC; border-radius: 6px; padding: 6px 8px;">🔎 <strong>${esc(m.allergen)}</strong>: ${esc(m.note)}. 성분표를 확인하세요.</div>`).join('');
 
-            let html = registered ? '' : `<div style="font-size: 12px; color: #666; background: #f5f5f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.5;">💡 내 정보에 알레르기·기저질환을 등록하면, 입력한 재료가 내게 위험한지 맞춤으로 알려드려요. 지금은 모든 알레르기 항목 기준으로 보여드릴게요.</div>`;
+            let html = registered ? '' : `<div style="font-size: 13px; color: #666; background: #f5f5f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.5;">💡 내 정보에 알레르기·기저질환을 등록하면, 입력한 재료가 내게 위험한지 맞춤으로 알려드려요. 지금은 모든 알레르기 항목 기준으로 보여드릴게요.</div>`;
             const queries = [];
 
             lines.forEach(line => {
@@ -2686,15 +2876,15 @@
                     if (allergyObjects.length && resA.hasAllergy) {
                         tone = 'danger';
                         title = '🚨 내 알레르기에 해당해요';
-                        body = (resA.allergyReason ? `<div style="font-size: 11px; color: #DC3545; margin-top: 6px;">⚠️ <strong>왜 피해야 하나요?</strong> ${esc(resA.allergyReason)}</div>` : '') + altHTML(res);
+                        body = (resA.allergyReason ? `<div style="font-size: 13px; color: #B3202F; margin-top: 6px;">⚠️ <strong>왜 피해야 하나요?</strong> ${esc(resA.allergyReason)}</div>` : '') + altHTML(res);
                         const coco = res.hardOnly ? '' : coconutNutWarning(res.alternativeFoods, allergyObjects);
-                        if (coco) body += `<div style="margin-top: 6px; font-size: 11px; color: #8a5a00; background: #FFF4DC; border-radius: 6px; padding: 6px 8px;">⚠️ ${esc(coco)}</div>`;
-                        if (dNames.length) body += `<div style="margin-top: 6px; font-size: 11px; color: #1F5FA8;">💡 ${esc(dNames.join('·'))} 기준으로도 줄이면 좋은 재료예요.</div>`;
+                        if (coco) body += `<div style="margin-top: 6px; font-size: 13px; color: #8a5a00; background: #FFF4DC; border-radius: 6px; padding: 6px 8px;">⚠️ ${esc(coco)}</div>`;
+                        if (dNames.length) body += `<div style="margin-top: 6px; font-size: 13px; color: #1F5FA8;">💡 ${esc(dNames.join('·'))} 기준으로도 줄이면 좋은 재료예요.</div>`;
                         body += maybeHTML(maybes);
                     } else if (dNames.length) {
                         tone = 'reduce';
                         title = '줄이면 좋은 재료예요 · ' + dNames.join('·');
-                        body = (res.allergyReason ? `<div style="font-size: 11px; color: #2B4A6B; margin-top: 6px;">💡 <strong>왜 줄이면 좋나요?</strong> ${esc(res.allergyReason)}</div>` : '') + altHTML(res);
+                        body = (res.allergyReason ? `<div style="font-size: 13px; color: #2B4A6B; margin-top: 6px;">💡 <strong>왜 줄이면 좋나요?</strong> ${esc(res.allergyReason)}</div>` : '') + altHTML(res);
                         body += maybeHTML(maybes);
                     } else if (maybes.length) {
                         tone = 'maybe';
@@ -2706,7 +2896,7 @@
                         tone = 'safe';
                         title = '✅ 등록한 정보 기준으로 걸리는 항목이 없어요';
                         const others = anyHits.filter(a => a._dkey ? !diseases.includes(a._dkey) : !allergyObjects.some(o => o.name === a.name));
-                        if (others.length) body = `<div style="margin-top: 6px; font-size: 11px; color: #666;">참고: 등록하지 않은 ${others.map(a => esc(a.name)).join(', ')} 항목에는 해당해요.</div>`;
+                        if (others.length) body = `<div style="margin-top: 6px; font-size: 13px; color: #666;">참고: 등록하지 않은 ${others.map(a => esc(a.name)).join(', ')} 항목에는 해당해요.</div>`;
                     }
                 } else if (anyHits.length) {
                     tone = 'info';
@@ -2715,9 +2905,9 @@
                     const subs = subsAll.filter(f => !HARD_SUB_MARK.test(f));
                     const hards = subsAll.filter(f => HARD_SUB_MARK.test(f));
                     const tip = anyHits[0].tips || '';
-                    body = (anyHits[0].reason ? `<div style="font-size: 11px; color: #DC3545; margin-top: 6px;">⚠️ <strong>왜 피해야 하나요?</strong> ${esc(anyHits[0].reason)}</div>` : '') +
-                        (subs.length ? '<div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: #3B6D11;">✅ 대체 음식</div>' + subs.map(f => `<div style="margin-top: 4px; font-size: 11px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">💡 <strong>${esc(f)}</strong>: ${esc((getSubstituteInfo(f) || tip) + labelCheckNote(f))}</div>`).join('') : '') +
-                        (hards.length && !subs.length ? '<div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: #a1232f;">🚫 대체할 수 있는 재료가 없어요</div>' + hards.map(f => `<div style="margin-top: 4px; font-size: 11px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">🙅 ${esc(getSubstituteInfo(f) || '')}</div>`).join('') : '') +
+                    body = (anyHits[0].reason ? `<div style="font-size: 13px; color: #B3202F; margin-top: 6px;">⚠️ <strong>왜 피해야 하나요?</strong> ${esc(anyHits[0].reason)}</div>` : '') +
+                        (subs.length ? '<div style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #3B6D11;">✅ 대체 음식</div>' + subs.map(f => `<div style="margin-top: 4px; font-size: 13px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">💡 <strong>${esc(f)}</strong>: ${esc((getSubstituteInfo(f) || tip) + labelCheckNote(f))}</div>`).join('') : '') +
+                        (hards.length && !subs.length ? '<div style="margin-top: 8px; font-size: 13px; font-weight: 600; color: #a1232f;">🚫 대체할 수 있는 재료가 없어요</div>' + hards.map(f => `<div style="margin-top: 4px; font-size: 13px; color: #2B3E2F; background: #fff; padding: 6px 8px; border-radius: 4px;">🙅 ${esc(getSubstituteInfo(f) || '')}</div>`).join('') : '') +
                         maybeHTML(findMaybeContain(name, anyHits.filter(a => !a._dkey)));
                 } else {
                     const maybes = findMaybeContain(name, allAllergies);
@@ -2730,13 +2920,13 @@
                     if (cards) { html += cards; return; }
                     tone = 'none';
                     title = '해당하는 알레르기·질환 항목을 찾지 못했어요';
-                    body = '<div style="margin-top: 6px; font-size: 11px;">아직 DB에 없는 재료일 수 있어요. 가공식품이라면 성분표를 직접 확인해 주세요.</div>';
+                    body = '<div style="margin-top: 6px; font-size: 13px;">아직 DB에 없는 재료일 수 있어요. 가공식품이라면 성분표를 직접 확인해 주세요.</div>';
                 }
                 queries.push(name);
                 const [bg, bd, fg] = TONE[tone];
                 html += `<div style="background: ${bg}; border: 1px solid ${bd}; border-left-width: 4px; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px;">
-                    <div style="font-size: 13px; font-weight: 700; color: #2B3E2F;">${esc(line)}</div>
-                    <div style="font-size: 12px; font-weight: 600; color: ${fg}; margin-top: 2px;">${title}</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #2B3E2F;">${esc(line)}</div>
+                    <div style="font-size: 13px; font-weight: 600; color: ${fg}; margin-top: 2px;">${title}</div>
                     ${body}
                 </div>`;
             });
@@ -2749,17 +2939,18 @@
                 const containing = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).map(x => x.n);
                 const without = scored.filter(x => x.score === 0).map(x => x.n).sort((a, b) => orderOf(a) - orderOf(b));
                 const head = t => `<div style="font-size: 14px; font-weight: 600; margin: 18px 0 8px;">${t}</div>`;
-                const empty = '<div style="font-size: 12px; color: #999; padding: 8px 0;">해당하는 레시피가 없어요.</div>';
+                const empty = '<div style="font-size: 13px; color: #666; padding: 8px 0;">해당하는 레시피가 없어요.</div>';
                 html += head(`🍽️ 입력한 재료가 들어간 레시피 (${containing.length})`) + (containing.length ? relatedRecipeListHTML(containing, avoidSources, allergyObjects) : empty);
                 html += head(`✅ 입력한 재료가 들어가지 않은 레시피 (${without.length})`) + (without.length ? relatedRecipeListHTML(without, avoidSources, allergyObjects) : empty);
                 html += registered
-                    ? '<div style="font-size: 11px; color: #888; margin-top: 6px;">내 알레르기 기준으로 레시피북과 똑같이 표시돼요.</div>'
-                    : '<div style="font-size: 11px; color: #888; margin-top: 6px;">내 정보를 등록하면 레시피마다 위험 표시가 함께 나와요.</div>';
+                    ? '<div style="font-size: 13px; color: #666; margin-top: 6px;">내 알레르기 기준으로 레시피북과 똑같이 표시돼요.</div>'
+                    : '<div style="font-size: 13px; color: #666; margin-top: 6px;">내 정보를 등록하면 레시피마다 위험 표시가 함께 나와요.</div>';
             }
 
             resultsContent.innerHTML = html;
             resultsDiv.style.display = 'block';
             noResultsDiv.style.display = 'none';
+            a11ySay('분석이 끝났어요. 재료 ' + lines.length + '개의 결과가 아래에 있어요.');
         }
 
         // 모달 외부 클릭 시 닫기
@@ -2777,31 +2968,31 @@
             try { const a = loadRecent().filter(n => n !== name); a.unshift(name); localStorage.setItem(RECENT_KEY, JSON.stringify(a.slice(0, 10))); }
             catch (e) { console.warn('localStorage 사용 불가:', e.message); }
         }
-        function infoSection(title, body) { return `<div style="margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: #2B3E2F;">${title}</div><div style="font-size: 13px; color: #444; line-height: 1.65;">${body}</div>`; }
+        function infoSection(title, body) { return `<div style="margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: #2B3E2F;">${title}</div><div style="font-size: 14px; color: #444; line-height: 1.65;">${body}</div>`; }
         function openInfo(kind) {
             let h = '';
             if (kind === 'recent') {
                 const list = loadRecent();
-                h += `<div class="modal-title">🕘 최근 본 레시피</div>`;
-                h += list.length ? list.map(n => `<div onclick="closeInfo(); showRecipeModal('${n.replace(/'/g, "\\'")}')" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #E8E3DD; border-radius: 10px; padding: 11px 13px; margin: 8px 0; cursor: pointer; font-size: 14px;"><span>${escapeHealthText(n)}</span><span style="color: #5A8B4A;">›</span></div>`).join('')
-                    + `<div onclick="try { localStorage.removeItem('${RECENT_KEY}'); } catch (e) {} openInfo('recent');" style="font-size: 12px; color: #888; text-align: right; margin-top: 8px; cursor: pointer; text-decoration: underline;">기록 지우기</div>`
-                    : `<div style="text-align: center; color: #999; font-size: 13px; padding: 20px 0;">아직 본 레시피가 없어요.</div>`;
-                h += `<div style="font-size: 11px; color: #999; margin-top: 10px;">최근 10개까지 이 기기에만 저장돼요.</div>`;
+                h += `<h2 class="modal-title">🕘 최근 본 레시피</h2>`;
+                h += list.length ? list.map(n => `<button type="button" class="tap tap-b" onclick="closeInfo(); showRecipeModal('${n.replace(/'/g, "\\'")}')" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #E8E3DD; border-radius: 10px; padding: 11px 13px; margin: 8px 0; cursor: pointer; font-size: 14px;"><span>${escapeHealthText(n)}</span><span style="color: #3F6F33;">›</span></button>`).join('')
+                    + `<button type="button" class="tap tap-b" onclick="try { localStorage.removeItem('${RECENT_KEY}'); } catch (e) {} openInfo('recent');" style="min-height: 40px; font-size: 13px; color: #666; text-align: right; margin-top: 8px; cursor: pointer; text-decoration: underline;">기록 지우기</button>`
+                    : `<div style="text-align: center; color: #666; font-size: 14px; padding: 20px 0;">아직 본 레시피가 없어요.</div>`;
+                h += `<div style="font-size: 13px; color: #666; margin-top: 10px;">최근 10개까지 이 기기에만 저장돼요.</div>`;
             } else if (kind === 'privacy') {
-                h += `<div class="modal-title">🔒 개인정보 안내</div>`;
+                h += `<h2 class="modal-title">🔒 개인정보 안내</h2>`;
                 h += infoSection('어떤 정보를 쓰나요?', '알레르기·기저질환, 나이 구간, 가족 별명·건강정보(가족 등록을 켠 경우), 즐겨찾기·장바구니 목록·최근 본 레시피예요. 생년월일·연락처는 받지 않아요. Google로 로그인하면 로그인 확인을 위해 Google 계정의 이름·이메일이 쓰여요.');
                 h += infoSection('어디에 저장되나요?', '<strong>이 기기(브라우저)</strong>에 저장돼요.<br>• Google로 로그인하면 <strong>내 알레르기·기저질환</strong>은 다른 기기에서도 쓸 수 있게 계정(Firebase)에 함께 저장돼요.<br>• <strong>가족 정보·나이 구간·즐겨찾기·장바구니·최근 본 레시피</strong>는 로그인해도 서버로 보내지 않고 이 기기에만 있어요.');
                 h += infoSection('왜 쓰나요?', '레시피 재료가 나와 가족에게 맞는지 확인하고, 대체 재료와 주의 문구를 보여주기 위해서만 써요. 광고나 다른 목적으로 쓰지 않아요.');
                 h += infoSection('지우려면?', '• 가족 정보: 더보기 → 가족 등록 → "가족 정보 모두 지우기"<br>• 내 건강정보: 내 정보에서 체크를 모두 풀기<br>• 이 기기의 모든 정보: 브라우저 설정에서 이 사이트 데이터 삭제');
-                h += `<div style="font-size: 11px; color: #999; margin-top: 14px; line-height: 1.5;">이 안내는 서비스 준비 단계의 요약이에요. 정식 개인정보처리방침은 서비스 공개 전에 따로 마련할 예정이에요.</div>`;
+                h += `<div style="font-size: 13px; color: #666; margin-top: 14px; line-height: 1.5;">이 안내는 서비스 준비 단계의 요약이에요. 정식 개인정보처리방침은 서비스 공개 전에 따로 마련할 예정이에요.</div>`;
             } else {
-                h += `<div class="modal-title">ℹ️ 서비스 소개 · 이용 안내</div>`;
+                h += `<h2 class="modal-title">ℹ️ 서비스 소개 · 이용 안내</h2>`;
                 h += infoSection('먹고죽자!는', '알레르기·기저질환이 있는 사람과 가족이 레시피를 고를 때, 재료마다 피해야 하는지 확인하고 <strong>맛과 요리 역할이 이어지는 대체 재료</strong>를 알려주는 서비스예요.');
-                h += infoSection('표시 읽는 법', '• <span style="color:#DC3545;font-weight:700;">⚠️ 빨간 줄</span>: 내 알레르기에 해당하는 재료<br>• <span style="color:#1F5FA8;font-weight:700;">줄이면 좋은 재료</span>: 기저질환 기준으로 줄이면 좋은 재료<br>• 🔎 성분표 확인: 제품에 따라 들어 있을 수 있는 재료<br>• 🚫 대체할 수 있는 재료가 없어요: 맛·식감을 대신할 재료가 없어 억지로 권하지 않아요');
+                h += infoSection('표시 읽는 법', '• <span style="color:#B3202F;font-weight:700;">⚠️ 빨간 줄</span>: 내 알레르기에 해당하는 재료<br>• <span style="color:#1F5FA8;font-weight:700;">줄이면 좋은 재료</span>: 기저질환 기준으로 줄이면 좋은 재료<br>• 🔎 성분표 확인: 제품에 따라 들어 있을 수 있는 재료<br>• 🚫 대체할 수 있는 재료가 없어요: 맛·식감을 대신할 재료가 없어 억지로 권하지 않아요');
                 h += infoSection('대체 재료는 이렇게 골라요', '영양이 비슷한지가 아니라 <strong>맛·식감·요리 역할</strong>이 이어지는지를 기준으로 팀이 직접 검토했어요. 이어지지 않으면 "대체 어려움"으로 알려드려요.');
                 h += infoSection('근거', '식약처 알레르기 표시기준, 국내외 학회 지침, 병원·학회 환자 안내 자료를 바탕으로 했어요. 각 알레르기·질환 안내의 "출처"와 "근거 보기"에서 링크를 볼 수 있어요.');
-                h += `<div style="background: #FFF4DC; color: #7a4d00; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-top: 16px; line-height: 1.6;">⚠️ 먹고죽자!는 <strong>의료 조언이 아니에요.</strong> 진단·치료를 대신하지 않고, 모든 위험을 다 알려줄 수는 없어요. 시판 제품은 구매할 때마다 원재료와 알레르기 표시를 꼭 확인하고, 심한 알레르기나 질환이 있으면 의료진과 상의하세요.</div>`;
-                h += `<div onclick="openInfo('privacy')" style="font-size: 12px; color: #5A8B4A; margin-top: 12px; cursor: pointer; text-decoration: underline;">🔒 개인정보 안내 보기</div>`;
+                h += `<div style="background: #FFF4DC; color: #7a4d00; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 16px; line-height: 1.6;">⚠️ 먹고죽자!는 <strong>의료 조언이 아니에요.</strong> 진단·치료를 대신하지 않고, 모든 위험을 다 알려줄 수는 없어요. 시판 제품은 구매할 때마다 원재료와 알레르기 표시를 꼭 확인하고, 심한 알레르기나 질환이 있으면 의료진과 상의하세요.</div>`;
+                h += `<button type="button" class="tap tap-b" onclick="openInfo('privacy')" style="min-height: 40px; font-size: 13px; color: #3F6F33; margin-top: 12px; cursor: pointer; text-decoration: underline;">🔒 개인정보 안내 보기</button>`;
             }
             document.getElementById('infoBody').innerHTML = h;
             document.getElementById('infoModal').classList.add('active');
@@ -2819,14 +3010,14 @@
         function renderWheatAsk() {
             const show = !wheatAskLater && wheatLegacyItems(meHealthText()).length > 0;
             document.querySelectorAll('.wheat-ask-slot').forEach(el => {
-                el.innerHTML = show ? `<div style="background: #FFF4DC; border: 1.5px solid #e0b04a; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; color: #5a3d00; line-height: 1.5;">
+                el.innerHTML = show ? `<div style="background: #FFF4DC; border: 1.5px solid #e0b04a; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 14px; color: #5a3d00; line-height: 1.5;">
                     🌾 <strong>'밀가루'로 등록되어 있어요.</strong> 밀 알레르기와 셀리악병은 피해야 할 재료가 달라요. 어떤 경우인가요?
-                    <div style="font-size: 11px; color: #8a5a00; margin-top: 4px;">고르기 전까지는 더 엄격한 셀리악 기준(밀·보리·호밀 모두)으로 확인해요.</div>
+                    <div style="font-size: 13px; color: #8a5a00; margin-top: 4px;">고르기 전까지는 더 엄격한 셀리악 기준(밀·보리·호밀 모두)으로 확인해요.</div>
                     <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
-                        <button type="button" onclick="answerWheat('밀 알레르기')" style="flex: 1; min-width: 120px; background: #fff; border: 1.5px solid #DC3545; color: #c5192d; border-radius: 8px; padding: 8px; font-weight: 700; cursor: pointer;">밀 알레르기<br><span style="font-weight: 400; font-size: 11px;">밀만 피하면 돼요</span></button>
-                        <button type="button" onclick="answerWheat('글루텐 불내증')" style="flex: 1; min-width: 120px; background: #fff; border: 1.5px solid #5A8B4A; color: #2b5a1f; border-radius: 8px; padding: 8px; font-weight: 700; cursor: pointer;">셀리악병·글루텐 민감<br><span style="font-weight: 400; font-size: 11px;">밀·보리·호밀 모두</span></button>
+                        <button type="button" onclick="answerWheat('밀 알레르기')" style="flex: 1; min-width: 120px; background: #fff; border: 1.5px solid #DC3545; color: #c5192d; border-radius: 8px; padding: 8px; font-weight: 700; cursor: pointer;">밀 알레르기<br><span style="font-weight: 400; font-size: 13px;">밀만 피하면 돼요</span></button>
+                        <button type="button" onclick="answerWheat('글루텐 불내증')" style="flex: 1; min-width: 120px; background: #fff; border: 1.5px solid #4A7A3D; color: #2b5a1f; border-radius: 8px; padding: 8px; font-weight: 700; cursor: pointer;">셀리악병·글루텐 민감<br><span style="font-weight: 400; font-size: 13px;">밀·보리·호밀 모두</span></button>
                     </div>
-                    <div onclick="wheatAskLater = true; renderWheatAsk();" style="font-size: 11px; color: #888; text-align: right; margin-top: 6px; cursor: pointer; text-decoration: underline;">나중에 할게요</div>
+                    <button type="button" class="tap tap-b" onclick="wheatAskLater = true; renderWheatAsk();" style="min-height: 40px; font-size: 13px; color: #666; text-align: right; margin-top: 6px; cursor: pointer; text-decoration: underline;">나중에 할게요</button>
                 </div>` : '';
             });
         }
@@ -2925,10 +3116,10 @@
                 const all = [me, ...family.members];
                 const eaters = activeEaters();
                 const ids = eaters.map(m => m.id);
-                const btns = all.map(m => `<button type="button" class="fam-who-btn ${ids.includes(m.id) ? 'on' : ''}" onclick="event.stopPropagation(); toggleEater('${m.id}')">${m.icon || '🙂'} ${escapeHealthText(m.nick)}</button>`).join('');
+                const btns = all.map(m => `<button type="button" class="fam-who-btn ${ids.includes(m.id) ? 'on' : ''}" aria-pressed="${ids.includes(m.id)}" onclick="event.stopPropagation(); toggleEater('${m.id}')">${m.icon || '🙂'} ${escapeHealthText(m.nick)}</button>`).join('');
                 const items = getActiveHealthText().split(',').map(x => x.trim()).filter(Boolean);
                 const uniq = [...new Set(items)];
-                slot.innerHTML = `<div class="fam-who"><div class="fam-who-title"><span>👨‍👩‍👧 오늘 누가 먹어요?</span><a onclick="event.stopPropagation(); openFamily()">가족 관리</a></div>
+                slot.innerHTML = `<div class="fam-who"><div class="fam-who-title"><span>👨‍👩‍👧 오늘 누가 먹어요?</span><button type="button" class="tap" onclick="event.stopPropagation(); openFamily()">가족 관리</button></div>
                     <div class="fam-who-list">${btns}</div>
                     <div class="fam-who-sum">${eaters.map(m => escapeHealthText(m.nick)).join('·')} 기준을 합쳐서 확인해요${uniq.length ? ' · ' + uniq.map(escapeHealthText).join(', ') : ' · 등록된 알레르기·질환 없음'}</div></div>`;
             });
@@ -2956,8 +3147,8 @@
         function renderMeAge() {
             const el = document.getElementById('meAgeChips');
             if (!el) return;
-            el.innerHTML = AGE_BANDS.map((a, i) => `<span class="fam-chip ${family.meAge === i ? 'on' : ''}" onclick="setMeAge(${i})">${a}</span>`).join('')
-                + (family.meAge === null ? `<span style="font-size: 12px; color: #B7791F; align-self: center;">아직 선택하지 않았어요</span>` : '');
+            el.innerHTML = AGE_BANDS.map((a, i) => `<button type="button" class="tap fam-chip ${family.meAge === i ? 'on' : ''}" aria-pressed="${family.meAge === i}" onclick="setMeAge(${i})">${a}</button>`).join('')
+                + (family.meAge === null ? `<span style="font-size: 13px; color: #8A5A00; align-self: center;">아직 선택하지 않았어요</span>` : '');
         }
         function setMeAge(i) {
             family.meAge = family.meAge === i ? null : i;
@@ -2980,8 +3171,8 @@
             if (!body || !document.getElementById('familyModal')) return;
             let h = '';
             if (famView.page === 'intro') {
-                h += `<div class="modal-title">👨‍👩‍👧 가족 등록</div>
-                    <div style="font-size: 13px; color: #666; margin-bottom: 12px;">같이 먹는 가족을 등록하면, 레시피를 볼 때 모두의 알레르기·질환을 한 번에 확인해요.</div>
+                h += `<h2 class="modal-title">👨‍👩‍👧 가족 등록</h2>
+                    <div style="font-size: 14px; color: #666; margin-bottom: 12px;">같이 먹는 가족을 등록하면, 레시피를 볼 때 모두의 알레르기·질환을 한 번에 확인해요.</div>
                     <div class="fam-notice"><strong>시작하기 전에 알려드려요</strong><ul>
                         <li>가족 정보는 <strong>이 기기(브라우저)에만</strong> 저장돼요. 로그인해도 서버로 보내지 않아요.</li>
                         <li>다른 폰에서는 보이지 않아요. 기기마다 따로 등록해야 해요.</li>
@@ -2989,24 +3180,24 @@
                         <li>이름 대신 <strong>별명</strong>(예: 첫째, 아빠)만 받아요. 생년월일은 받지 않아요.</li>
                         <li>알레르기·질환은 건강 정보예요. 언제든 이 화면에서 지울 수 있어요.</li>
                     </ul></div>
-                    <label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 13px; cursor: pointer;"><input type="checkbox" id="famAgree" style="margin-top: 3px; width: 18px; height: 18px;" onchange="document.getElementById('famStart').disabled = !this.checked"><span>위 내용을 확인했고, 가족의 알레르기·질환 정보를 이 기기에 저장하는 데 동의해요. (아이 정보는 보호자가 입력해요)</span></label>
+                    <label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 14px; cursor: pointer;"><input type="checkbox" id="famAgree" style="margin-top: 3px; width: 18px; height: 18px;" onchange="document.getElementById('famStart').disabled = !this.checked"><span>위 내용을 확인했고, 가족의 알레르기·질환 정보를 이 기기에 저장하는 데 동의해요. (아이 정보는 보호자가 입력해요)</span></label>
                     <button class="fam-btn" id="famStart" disabled onclick="famAccept()">가족 등록 시작하기</button>
                     <button class="fam-btn ghost" onclick="closeFamily()">나중에 할게요</button>`;
             } else if (famView.page === 'list') {
-                h += `<div class="modal-title">👨‍👩‍👧 우리 가족</div>
+                h += `<h2 class="modal-title">👨‍👩‍👧 우리 가족</h2>
                     <label class="fam-switch"><span>가족 기능 켜기</span><input type="checkbox" ${family.on ? 'checked' : ''} onchange="family.on = this.checked; saveFamily(); renderFamily(); refreshAfterFamilyChange();"></label>
-                    <div style="font-size: 12px; color: #888; margin: 6px 2px 4px;">끄면 내 정보만으로 확인해요. 등록한 가족은 지워지지 않아요.</div>
-                    <div class="fam-mem"><div class="fam-av">🙋</div><div class="fam-mem-info"><b>나</b>${famHealthItems({ health: meHealthText() }).map(escapeHealthText).join(' · ') || '등록된 알레르기·질환 없음'}<br>나이: ${family.meAge === null ? '<span style="color:#B7791F">미선택</span>' : AGE_BANDS[family.meAge]}</div><span class="fam-mem-act" onclick="closeFamily(); showPage('profile');">내 정보</span></div>`;
+                    <div style="font-size: 13px; color: #666; margin: 6px 2px 4px;">끄면 내 정보만으로 확인해요. 등록한 가족은 지워지지 않아요.</div>
+                    <div class="fam-mem"><div class="fam-av">🙋</div><div class="fam-mem-info"><b>나</b>${famHealthItems({ health: meHealthText() }).map(escapeHealthText).join(' · ') || '등록된 알레르기·질환 없음'}<br>나이: ${family.meAge === null ? '<span style="color:#8A5A00">미선택</span>' : AGE_BANDS[family.meAge]}</div><button type="button" class="tap fam-mem-act" onclick="closeFamily(); showPage('profile');">내 정보</button></div>`;
                 family.members.forEach(m => {
                     const items = famHealthItems(m);
                     const unrec = getUnrecognizedHealthItems(m.health || '');
-                    h += `<div class="fam-mem"><div class="fam-av">${m.icon || '🙂'}</div><div class="fam-mem-info"><b>${escapeHealthText(m.nick)}</b>${items.map(escapeHealthText).join(' · ') || '등록된 알레르기·질환 없음'}<br>나이: ${Number.isInteger(m.age) ? AGE_BANDS[m.age] : '<span style="color:#B7791F">미선택</span>'}${unrec.length ? `<div class="fam-warn" style="margin-top:4px;">⚠️ ${unrec.map(escapeHealthText).join(', ')}은(는) 아직 지원하지 않아 경고에 반영되지 않아요.</div>` : ''}${wheatLegacyItems(m.health).length ? `<div class="fam-warn" style="margin-top:4px;">🌾 '밀가루'는 지금 셀리악(밀·보리·호밀) 기준으로 확인해요. 밀 알레르기라면 [수정]에서 '밀 알레르기'로 바꿔 주세요.</div>` : ''}</div>
-                        <span class="fam-mem-act" onclick="famEdit('${m.id}')">수정</span><span class="fam-mem-act" style="color:#c5192d" onclick="famDelete('${m.id}')">삭제</span></div>`;
+                    h += `<div class="fam-mem"><div class="fam-av">${m.icon || '🙂'}</div><div class="fam-mem-info"><b>${escapeHealthText(m.nick)}</b>${items.map(escapeHealthText).join(' · ') || '등록된 알레르기·질환 없음'}<br>나이: ${Number.isInteger(m.age) ? AGE_BANDS[m.age] : '<span style="color:#8A5A00">미선택</span>'}${unrec.length ? `<div class="fam-warn" style="margin-top:4px;">⚠️ ${unrec.map(escapeHealthText).join(', ')}은(는) 아직 지원하지 않아 경고에 반영되지 않아요.</div>` : ''}${wheatLegacyItems(m.health).length ? `<div class="fam-warn" style="margin-top:4px;">🌾 '밀가루'는 지금 셀리악(밀·보리·호밀) 기준으로 확인해요. 밀 알레르기라면 [수정]에서 '밀 알레르기'로 바꿔 주세요.</div>` : ''}</div>
+                        <button type="button" class="tap fam-mem-act" onclick="famEdit('${m.id}')" aria-label="${escapeHealthText(m.nick)} 정보 수정">수정</button><button type="button" class="tap fam-mem-act" style="color:#c5192d" onclick="famDelete('${m.id}')" aria-label="${escapeHealthText(m.nick)} 정보 삭제">삭제</button></div>`;
                 });
-                if (!family.members.length) h += `<div style="text-align: center; color: #999; font-size: 13px; padding: 14px 0;">아직 등록한 가족이 없어요.</div>`;
+                if (!family.members.length) h += `<div style="text-align: center; color: #666; font-size: 14px; padding: 14px 0;">아직 등록한 가족이 없어요.</div>`;
                 h += family.members.length < FAM_MAX
                     ? `<button class="fam-btn" onclick="famEdit(null)">＋ 가족 추가하기</button>`
-                    : `<div style="font-size: 12px; color: #888; margin-top: 10px;">가족은 최대 ${FAM_MAX}명까지 등록할 수 있어요.</div>`;
+                    : `<div style="font-size: 13px; color: #666; margin-top: 10px;">가족은 최대 ${FAM_MAX}명까지 등록할 수 있어요.</div>`;
                 h += `<button class="fam-btn ghost" onclick="closeFamily()">완료</button>`;
                 if (family.members.length) h += `<button class="fam-btn danger" onclick="famDeleteAll()">가족 정보 모두 지우기</button>`;
             } else if (famView.page === 'edit') {
@@ -3014,21 +3205,21 @@
                 const items = famHealthItems(d);
                 const knownA = FAM_ALLERGIES, knownD = TOP_DISEASES;
                 const etc = items.filter(i => !knownA.includes(i) && !knownD.includes(i));
-                h += `<div class="modal-title">${famView.editId ? '가족 정보 수정' : '＋ 가족 추가'}</div>
-                    <div class="fam-label">별명</div>
-                    <input type="text" id="famNick" maxlength="8" placeholder="예: 첫째, 엄마, 할머니" value="${escapeHealthText(d.nick)}" style="width: 100%;" oninput="famView.draft.nick = this.value">
+                h += `<h2 class="modal-title">${famView.editId ? '가족 정보 수정' : '＋ 가족 추가'}</h2>
+                    <label class="fam-label" for="famNick">별명</label>
+                    <input type="text" id="famNick" aria-describedby="famEditErr" maxlength="8" placeholder="예: 첫째, 엄마, 할머니" value="${escapeHealthText(d.nick)}" style="width: 100%;" oninput="famView.draft.nick = this.value">
                     <div class="fam-label">아이콘</div>
-                    <div class="fam-chips">${FAM_ICONS.map(ic => `<span class="fam-chip ${d.icon === ic ? 'on' : ''}" onclick="famDraftSet('icon','${ic}')">${ic}</span>`).join('')}</div>
+                    <div class="fam-chips" role="group" aria-label="아이콘">${FAM_ICONS.map(ic => `<button type="button" class="tap fam-chip ${d.icon === ic ? 'on' : ''}" aria-pressed="${d.icon === ic}" onclick="famDraftSet('icon','${ic}')">${ic}</button>`).join('')}</div>
                     <div class="fam-label">나이 구간</div>
-                    <div class="fam-chips">${AGE_BANDS.map((a, i) => `<span class="fam-chip ${d.age === i ? 'on' : ''}" onclick="famDraftSet('age',${i})">${a}</span>`).join('')}</div>
-                    <div style="font-size: 11px; color: #888; margin-top: 6px;">꿀(1세 미만), 식물성 음료(5세 미만)처럼 나이에 따라 경고가 달라져요.</div>
+                    <div class="fam-chips" role="group" aria-label="나이 구간">${AGE_BANDS.map((a, i) => `<button type="button" class="tap fam-chip ${d.age === i ? 'on' : ''}" aria-pressed="${d.age === i}" onclick="famDraftSet('age',${i})">${a}</button>`).join('')}</div>
+                    <div style="font-size: 13px; color: #666; margin-top: 6px;">꿀(1세 미만), 식물성 음료(5세 미만)처럼 나이에 따라 경고가 달라져요.</div>
                     <div class="fam-label">알레르기</div>
-                    <div class="fam-chips">${knownA.map(a => `<span class="fam-chip red ${items.includes(a) ? 'on' : ''}" onclick="famDraftToggle('${a}')">${a}</span>`).join('')}</div>
+                    <div class="fam-chips" role="group" aria-label="알레르기">${knownA.map(a => `<button type="button" class="tap fam-chip red ${items.includes(a) ? 'on' : ''}" aria-pressed="${items.includes(a)}" onclick="famDraftToggle('${a}')">${a}</button>`).join('')}</div>
                     <div class="fam-label">기저질환</div>
-                    <div class="fam-chips">${knownD.map(a => `<span class="fam-chip blue ${items.includes(a) ? 'on' : ''}" onclick="famDraftToggle('${a}')">${a}</span>`).join('')}</div>
-                    <div class="fam-label">기타 (쉼표로 구분)</div>
+                    <div class="fam-chips" role="group" aria-label="기저질환">${knownD.map(a => `<button type="button" class="tap fam-chip blue ${items.includes(a) ? 'on' : ''}" aria-pressed="${items.includes(a)}" onclick="famDraftToggle('${a}')">${a}</button>`).join('')}</div>
+                    <label class="fam-label" for="famEtc">기타 (쉼표로 구분)</label>
                     <input type="text" id="famEtc" placeholder="예: 복숭아 알레르기, 통풍" value="${escapeHealthText(etc.join(', '))}" style="width: 100%;">
-                    <div id="famEditErr" style="display: none;" class="fam-warn"></div>
+                    <div id="famEditErr" role="alert" style="display: none;" class="fam-warn"></div>
                     <button class="fam-btn" onclick="famSave()">저장하기</button>
                     <button class="fam-btn ghost" onclick="famView.page = 'list'; renderFamily();">취소</button>`;
             }
@@ -3076,6 +3267,8 @@
             if (!d.nick || dup) {
                 err.textContent = !d.nick ? '별명을 입력해 주세요.' : '이미 쓰고 있는 별명이에요. 다른 별명을 써 주세요.';
                 err.style.display = 'block';
+                nickEl.setAttribute('aria-invalid', 'true');
+                nickEl.focus();
                 return;
             }
             if (famView.editId) {
@@ -3111,13 +3304,14 @@
 
         // 페이지 로드 시 초기화
         document.addEventListener('DOMContentLoaded', function() {
+            watchScreen();
+            markCurrentPage('home');
             loadHealthInfo();
             renderWheatAsk();
             renderMeAge();
             renderWhoBars();
             renderCarousel();
             renderHomeRecipeGrid();
-            startCarouselAutoPlay();
             updateCartBadge();
         });
     </script>

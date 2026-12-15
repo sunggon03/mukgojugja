@@ -239,7 +239,7 @@ function recipeSafetyInfo(recipe, allergyObjects, diseaseKeys) {
 
 // 목록 카드 배지 (알레르기 기준만)
 function recipeBadgeHTML(info) {
-    const base = 'font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap;';
+    const base = 'font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap;';
     const m = {
         safe: ['#E8F5E9', '#1F6B2A', '알레르기 안전'],
         maybe: ['#FFF4DC', '#8A5A00', '🔎 성분표 확인'],
